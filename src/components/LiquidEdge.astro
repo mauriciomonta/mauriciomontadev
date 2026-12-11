@@ -7,10 +7,14 @@
  */
 // Capas apiladas que arrancan cada vez más abajo, sin máscaras: cada una suma un poco de blur sobre la anterior.
 // Chrome aplica las máscaras de los backdrop-filter de golpe, así que el degradé se arma con muchos escalones chicos.
+// Las capas se suman (el blur total es la raíz de la suma de cuadrados), así que cada una aporta lo justo
+// para que el total siga una curva: casi nada arriba y la dispersión concentrada abajo.
 const STEPS = 16;
+const MAX_BLUR = 9;   // px de blur total en el borde inferior
+const total = (k: number) => MAX_BLUR * Math.pow(k / STEPS, 2.2);
 const layers = Array.from({ length: STEPS }, (_, i) => ({
   top: (i / STEPS) * 100,
-  b: +(0.35 + i * 0.28).toFixed(2),
+  b: +Math.sqrt(total(i + 1) ** 2 - total(i) ** 2).toFixed(2),
 }));
 ---
 <div class="edge" aria-hidden="true">
