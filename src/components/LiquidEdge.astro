@@ -6,13 +6,13 @@
  * baja de la franja y nunca es agresivo.
  * Es decorativo: no recibe clics y se oculta para lectores de pantalla.
  */
-const layers = [0.6, 1.2, 2.2, 3.6, 5.5, 8, 11];
-const start = 30;                        // % de la franja donde empieza el efecto
+const layers = [0.25, 0.5, 1, 2, 3.5, 5.5, 8];
+const start = 0;                         // % de la franja donde empieza el efecto
 const span = (100 - start) / layers.length;
 const masks = layers.map((_, i) => {
   const a = start + i * span;
-  if (i === layers.length - 1) return `linear-gradient(to bottom, transparent ${a - span}%, #000 ${a + span}%)`;
-  return `linear-gradient(to bottom, transparent ${a - span}%, #000 ${a + span}%, #000 ${a + 2 * span}%, transparent ${a + 3 * span}%)`;
+  if (i === layers.length - 1) return `linear-gradient(to bottom, transparent ${a}%, #000 ${a + span}%)`;
+  return `linear-gradient(to bottom, transparent ${a}%, #000 ${a + span}%, #000 ${a + 2 * span}%, transparent ${a + 3 * span}%)`;
 });
 ---
 <div class="edge" aria-hidden="true">
@@ -23,7 +23,7 @@ const masks = layers.map((_, i) => {
 <style>
   .edge {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    height: clamp(80px, 12vh, 130px);
+    height: clamp(90px, 13vh, 140px);
     pointer-events: none;
   }
   .blur {
