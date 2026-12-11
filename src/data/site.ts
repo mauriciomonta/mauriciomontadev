@@ -68,3 +68,30 @@ export const modes = [
 ];
 
 export const contactOptions = ['Automatizar procesos', 'Herramienta a medida', 'Infraestructura IT', 'Soporte mensual', 'Todavía no lo sé'];
+
+export const faqs = [
+  {
+    q: '¿Qué procesos de una empresa se pueden automatizar?',
+    a: 'Casi cualquier tarea que se repite y sigue reglas claras: cargar datos de un sistema a otro, responder consultas frecuentes, generar presupuestos o reportes, enviar recordatorios y avisos, o mover información entre planillas, correo, CRM y WhatsApp.',
+  },
+  {
+    q: '¿Necesito tener un área de sistemas para trabajar con vos?',
+    a: 'No. Trabajo justamente con empresas que no tienen un equipo técnico propio. Me ocupo de la parte técnica y te explico cada decisión en términos de negocio.',
+  },
+  {
+    q: '¿Qué herramientas usás?',
+    a: 'Parto de las que tu empresa ya usa, como Google Workspace, planillas, WhatsApp o tu CRM, y las conecto entre sí. Cuando ninguna resuelve el problema, desarrollo una herramienta a medida.',
+  },
+  {
+    q: '¿Cómo se cobra el trabajo?',
+    a: 'De dos formas: un proyecto puntual con alcance, precio y fecha definidos desde el principio, o un abono mensual que cubre soporte, mantenimiento y mejoras continuas. El precio se define después de entender qué necesitás.',
+  },
+  {
+    q: '¿Trabajás solo en Buenos Aires?',
+    a: 'Hago visitas presenciales en CABA y Gran Buenos Aires. Con empresas del resto del país trabajo de forma remota.',
+  },
+  {
+    q: '¿Lo que se desarrolla queda a nombre de mi empresa?',
+    a: 'Sí. Las cuentas, los accesos y el código quedan a nombre de tu empresa y documentados, para que no dependas de nadie.',
+  },
+];

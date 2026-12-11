@@ -1,42 +1,93 @@
 ---
 import '@fontsource-variable/inter';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '@/styles/global.css';
-import { site } from '@/data/site';
+import { site, services, faqs } from '@/data/site';
 
-interface Props { title?: string; description?: string }
-const { title = site.title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; includeFaq?: boolean }
+const { title = site.title, description = site.description, noindex = false, includeFaq = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
+const id = (frag: string) => `${site.url}/#${frag}`;
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: `${site.name} — ${site.role}`,
-  url: site.url,
-  description: 'Automatización de procesos, herramientas a medida, infraestructura IT y soporte para empresas.',
-  areaServed: ['Ciudad Autónoma de Buenos Aires', 'Gran Buenos Aires', 'Argentina'],
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'AR' },
-  founder: { '@type': 'Person', name: site.name, jobTitle: 'Consultor de IT y automatización' },
-  knowsAbout: ['Automatización de procesos', 'Integraciones', 'Bots de WhatsApp', 'Google Workspace', 'Desarrollo web', 'Soporte IT'],
-};
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite', '@id': id('website'), url: `${site.url}/`, name: site.name,
+    description: site.description, inLanguage: 'es-AR', publisher: { '@id': id('person') },
+  },
+  {
+    '@type': 'Person', '@id': id('person'), name: site.name, url: `${site.url}/`,
+    jobTitle: 'Consultor de IT y automatización', email: `mailto:${site.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Buenos Aires', addressCountry: 'AR' },
+    knowsAbout: ['Automatización de procesos', 'Integración de sistemas', 'Bots de WhatsApp', 'Inteligencia artificial aplicada', 'Google Workspace', 'Desarrollo web', 'Soporte IT', 'Redes'],
+  },
+  {
+    '@type': 'ProfessionalService', '@id': id('service'), name: `${site.name} — ${site.role}`,
+    url: `${site.url}/`, image: ogImage, description: site.description, email: site.email,
+    founder: { '@id': id('person') },
+    address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Buenos Aires', addressCountry: 'AR' },
+    areaServed: [
+      { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' },
+      { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' },
+      { '@type': 'Country', name: 'Argentina' },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Servicios de IT y automatización',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, serviceType: s.items.join(', ') },
+      })),
+    },
+  },
+  {
+    '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description,
+    isPartOf: { '@id': id('website') }, about: { '@id': id('service') }, inLanguage: 'es-AR',
+    primaryImageOfPage: ogImage,
+  },
+];
+if (includeFaq) {
+  graph.push({
+    '@type': 'FAQPage', '@id': `${canonical}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const schema = { '@context': 'https://schema.org', '@graph': graph };
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow" />
+    <link rel="alternate" hreflang="es-AR" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mauricio Monta — IT y automatización de procesos para empresas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
     <meta name="theme-color" content="#2C4FB5" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
@@ -46,9 +97,8 @@ const schema = {
     <script>
       import { initSmoothScroll } from '@/scripts/smooth-scroll';
       import { initReveal } from '@/scripts/reveal';
-      const lenis = initSmoothScroll();
+      initSmoothScroll();
       initReveal();
-      document.dispatchEvent(new CustomEvent('site:ready', { detail: { lenis } }));
     </script>
   </body>
 </html>

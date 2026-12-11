@@ -71,11 +71,11 @@ import Arrow from './Arrow.astro';
 
 <style>
   .contact { background: var(--blue); color: #fff; min-height: 100svh; display: flex; padding: 0; }
-  .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; padding-top: clamp(110px,12vw,150px); padding-bottom: 40px; }
-  .eyebrow { color: var(--sky); }
+  .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; padding-top: clamp(110px,12vw,150px); padding-bottom: clamp(96px,15vh,160px); }
+  .eyebrow { color: rgba(255,255,255,.85); }
   .chat { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 880px; padding: 24px 0 40px; }
 
-  .meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: rgba(255,255,255,.65); margin-bottom: 28px; min-height: 44px; }
+  .meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: rgba(255,255,255,.85); margin-bottom: 28px; min-height: 44px; }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 22px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.25); transition: background-color .4s ease; }
   .dots i:global(.on) { background: #fff; }
@@ -88,7 +88,7 @@ import Arrow from './Arrow.astro';
   .q:global(.on) { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease .18s, transform .7s var(--ease-out) .18s, visibility 0s; }
   .q h2 { font-size: clamp(34px,4.6vw,60px); line-height: 1.06; letter-spacing: -.035em; }
   .q h2 span { color: var(--sky); }
-  .hint { color: rgba(255,255,255,.7); font-size: 15px; margin: 14px 0 0; }
+  .hint { color: rgba(255,255,255,.85); font-size: 15px; margin: 14px 0 0; }
 
   .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
   .pill input { position: absolute; opacity: 0; pointer-events: none; }
@@ -98,7 +98,7 @@ import Arrow from './Arrow.astro';
   .pill input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 
   .line { display: block; width: 100%; margin-top: 36px; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.4); border-radius: 0; color: #fff; font: 300 clamp(22px,2.4vw,30px)/1.35 var(--font); letter-spacing: -.01em; padding: 10px 0 14px; resize: none; transition: border-color .25s ease; }
-  .line::placeholder { color: rgba(255,255,255,.4); }
+  .line::placeholder { color: rgba(255,255,255,.55); }
   .line:focus { outline: 0; border-bottom-color: #fff; }
   textarea.line { min-height: 60px; max-height: 260px; overflow: auto; }
 
@@ -107,15 +107,15 @@ import Arrow from './Arrow.astro';
   .act[hidden] { display: none; }
   .act .btn { background: #fff; color: var(--blue); }
   .act .btn[disabled] { opacity: .6; cursor: default; }
-  kbd { font: 400 13px var(--font); color: rgba(255,255,255,.6); }
+  kbd { font: 400 13px var(--font); color: rgba(255,255,255,.85); }
 
   .sum { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
   .sum :global(li) { display: grid; grid-template-columns: 140px minmax(0,1fr) auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 16px; }
-  .sum :global(span) { color: rgba(255,255,255,.65); font-size: 13px; }
+  .sum :global(span) { color: rgba(255,255,255,.85); font-size: 13px; }
   .sum :global(p) { margin: 0; overflow-wrap: anywhere; }
   .sum :global(button) { background: none; border: 0; color: var(--sky); font: 500 13px var(--font); cursor: pointer; min-height: 44px; padding: 0; }
 
-  .foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; color: rgba(255,255,255,.65); flex-wrap: wrap; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; color: rgba(255,255,255,.85); flex-wrap: wrap; }
 
   @media (hover: hover) and (pointer: fine) {
     .back:hover { color: #fff; }

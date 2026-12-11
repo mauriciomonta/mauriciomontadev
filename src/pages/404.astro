@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+<Base title="Página no encontrada | Mauricio Monta" description="La página que buscás no existe." noindex>
+  <main id="main" class="nf">
+    <div class="wrap">
+      <span class="lbl">Error 404</span>
+      <h1>Esta página <span>no existe.</span></h1>
+      <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+      <a class="btn" href="/">Volver al inicio</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; background: var(--blue); color: #fff; }
+  .wrap { width: 100%; }
+  .lbl { color: rgba(255,255,255,.85); }
+  h1 { font-size: clamp(44px,7vw,96px); line-height: 1; letter-spacing: -.045em; margin-top: 24px; }
+  h1 span { color: var(--sky); }
+  p { font-size: 20px; font-weight: 300; color: rgba(255,255,255,.85); margin: 28px 0 40px; }
+  .btn { background: #fff; color: var(--blue); }
+</style>

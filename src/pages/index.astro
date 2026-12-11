@@ -5,15 +5,19 @@ import Hero from '@/components/Hero.astro';
 import About from '@/components/About.astro';
 import Services from '@/components/Services.astro';
 import Process from '@/components/Process.astro';
+import Faq from '@/components/Faq.astro';
 import Contact from '@/components/Contact.astro';
+import LiquidEdge from '@/components/LiquidEdge.astro';
 ---
-<Base>
+<Base includeFaq>
   <Nav />
   <main id="main">
     <Hero />
     <About />
     <Services />
     <Process />
+    <Faq />
     <Contact />
   </main>
+  <LiquidEdge />
 </Base>
