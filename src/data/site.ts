@@ -4,9 +4,9 @@ export const site = {
   url: 'https://mauriciomonta.dev',
   email: 'hola@mauriciomonta.dev',
   city: 'Buenos Aires',
-  title: 'Mauricio Monta | IT y automatización de procesos para empresas en Buenos Aires',
+  title: 'Automatización de procesos y soporte IT para pymes | Mauricio Monta',
   description:
-    'Automatización de procesos, herramientas a medida e infraestructura IT para pymes y empresas en Buenos Aires. Menos tareas manuales y una operación más ordenada. Presencial en CABA y GBA, y remoto.',
+    'Automatizo procesos, desarrollo software a medida y doy soporte IT a pymes y empresas de Buenos Aires. Menos tareas manuales, más orden. Presencial y remoto.',
 };
 
 export const nav = [
@@ -20,29 +20,29 @@ export const values = [
   { title: 'Sin tecnicismos', text: 'Te explico qué hago y por qué, en el idioma de tu negocio.' },
   { title: 'Todo queda a tu nombre', text: 'Las cuentas, los accesos y el código son de tu empresa, y quedan documentados.' },
   { title: 'Trato directo', text: 'Hablás conmigo, sin intermediarios ni tickets.' },
-  { title: 'Presencial y remoto', text: 'Visitas en CABA y Gran Buenos Aires; el resto, a distancia.' },
+  { title: 'Presencial y remoto', text: 'Soporte IT presencial en CABA y Gran Buenos Aires; remoto para el resto del país.' },
 ];
 
 export const services = [
   {
     title: 'Automatización de procesos',
-    text: 'Las tareas repetitivas pasan a resolverse solas: menos horas en copiar y pegar, menos errores.',
-    items: ['Integraciones entre tus herramientas', 'Avisos y correos automáticos', 'Bots de WhatsApp y Telegram', 'Flujos con inteligencia artificial'],
+    text: 'Las tareas repetitivas de tu empresa pasan a resolverse solas: menos horas de carga manual y menos errores.',
+    items: ['Integraciones entre sistemas y apps', 'Correos, avisos y reportes automáticos', 'Bots de WhatsApp para atención y ventas', 'Automatizaciones con inteligencia artificial'],
   },
   {
-    title: 'Herramientas a medida',
-    text: 'Cuando ninguna planilla ni app del mercado encaja, desarrollo la que tu equipo necesita.',
-    items: ['CRMs y paneles internos', 'Sistemas de gestión', 'Portales para clientes', 'Sitios y aplicaciones web'],
+    title: 'Desarrollo de software a medida',
+    text: 'Cuando ninguna planilla ni app del mercado encaja, desarrollo el sistema que tu equipo necesita.',
+    items: ['CRM y paneles internos', 'Sistemas de gestión a medida', 'Portales para clientes', 'Sitios y aplicaciones web'],
   },
   {
-    title: 'Infraestructura IT',
-    text: 'Dejo ordenada la base: cuentas, accesos, correo, dominios y equipos, con todo documentado.',
-    items: ['Google Workspace y correo', 'Dominios, DNS y hosting', 'Redes, wifi y equipos', 'Cámaras de seguridad'],
+    title: 'Infraestructura IT y redes',
+    text: 'Dejo ordenada la base tecnológica: cuentas, accesos, correo corporativo, dominios y equipos, con todo documentado.',
+    items: ['Google Workspace y correo corporativo', 'Dominios, DNS y hosting', 'Redes, wifi y equipos', 'Instalación de cámaras de seguridad'],
   },
   {
-    title: 'Soporte y acompañamiento',
-    text: 'Un contacto técnico fijo para el día a día, que ya conoce cómo trabaja tu empresa.',
-    items: ['Soporte a usuarios', 'Mantenimiento y backups', 'Altas y bajas de accesos', 'Capacitación al equipo'],
+    title: 'Soporte IT para empresas',
+    text: 'Soporte técnico informático con un contacto fijo, que ya conoce cómo trabaja tu empresa.',
+    items: ['Soporte técnico a usuarios', 'Mantenimiento y backups', 'Altas y bajas de accesos', 'Capacitación al equipo'],
   },
 ];
 
@@ -64,7 +64,7 @@ export const steps = [
 
 export const modes = [
   { label: 'Proyecto puntual', title: 'Una automatización o herramienta', text: 'Un alcance cerrado, con precio y fecha de entrega definidos desde el principio.' },
-  { label: 'Abono mensual', title: 'Tu área de IT y automatización', text: 'Soporte, mantenimiento y mejoras continuas, con visitas a la oficina y trabajo remoto.' },
+  { label: 'Abono mensual', title: 'Tu área de sistemas tercerizada', text: 'Soporte IT, mantenimiento y mejoras continuas, con visitas a la oficina y trabajo remoto.' },
 ];
 
 export const contactOptions = ['Automatizar procesos', 'Herramienta a medida', 'Infraestructura IT', 'Soporte mensual', 'Todavía no lo sé'];
@@ -76,19 +76,19 @@ export const faqs = [
   },
   {
     q: '¿Necesito tener un área de sistemas para trabajar con vos?',
-    a: 'No. Trabajo justamente con empresas que no tienen un equipo técnico propio. Me ocupo de la parte técnica y te explico cada decisión en términos de negocio.',
+    a: 'No. Trabajo justamente con pymes que no tienen un equipo técnico propio: funciono como su área de sistemas tercerizada, me ocupo de la parte técnica y explico cada decisión en términos de negocio.',
   },
   {
     q: '¿Qué herramientas usás?',
     a: 'Parto de las que tu empresa ya usa, como Google Workspace, planillas, WhatsApp o tu CRM, y las conecto entre sí. Cuando ninguna resuelve el problema, desarrollo una herramienta a medida.',
   },
   {
-    q: '¿Cómo se cobra el trabajo?',
-    a: 'De dos formas: un proyecto puntual con alcance, precio y fecha definidos desde el principio, o un abono mensual que cubre soporte, mantenimiento y mejoras continuas. El precio se define después de entender qué necesitás.',
+    q: '¿Cuánto cuesta automatizar procesos o tener soporte IT?',
+    a: 'Depende del alcance, y se cobra de dos formas: un proyecto puntual con alcance, precio y fecha definidos desde el principio, o un abono mensual que cubre soporte, mantenimiento y mejoras continuas. El precio se define después de entender qué necesitás.',
   },
   {
-    q: '¿Trabajás solo en Buenos Aires?',
-    a: 'Hago visitas presenciales en CABA y Gran Buenos Aires. Con empresas del resto del país trabajo de forma remota.',
+    q: '¿Das soporte IT presencial en Buenos Aires?',
+    a: 'Sí. Hago visitas presenciales en CABA y Gran Buenos Aires. Con empresas del resto del país trabajo de forma remota.',
   },
   {
     q: '¿Lo que se desarrolla queda a nombre de mi empresa?',
