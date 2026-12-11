@@ -250,126 +250,103 @@ section{padding:clamp(96px,13vw,168px) 0}
 </section>
 
 <style>
-.contact{background:var(--blue);color:#fff}
+.contact{background:var(--blue);color:#fff;min-height:100svh;display:flex;padding:0}
+.contact>.wrap{flex:1;display:flex;flex-direction:column;width:100%;padding-top:clamp(110px,12vw,150px);padding-bottom:40px}
 .contact .eyebrow{color:var(--sky)}
-.contact h2 span{color:var(--sky)}
-.contact .lead{color:rgba(255,255,255,.85)}
-.cwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.alt{margin-top:40px;font-size:15px;color:rgba(255,255,255,.75)}
-.alt a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
-.quiz{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(24px,3.4vw,44px);box-shadow:0 40px 100px -40px rgba(10,20,60,.55)}
-.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
-.q-bar{height:3px;background:var(--tint);border-radius:3px;margin:14px 0 32px;overflow:hidden}
-.q-bar i{display:block;height:100%;background:var(--blue);transform-origin:left;transform:scaleX(.25);transition:transform .5s var(--ease-out)}
-.q-steps{display:grid}
-.q-step{grid-area:1/1;border:0;margin:0;padding:0;min-width:0;opacity:0;visibility:hidden;transform:translateX(28px);
-  transition:opacity .35s ease,transform .5s var(--ease-out),visibility 0s linear .5s}
-.q-step.past{transform:translateX(-28px)}
-.q-step.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .1s,transform .6s var(--ease-out) .1s,visibility 0s}
-.q-step legend{font-size:clamp(22px,2.2vw,28px);font-weight:300;letter-spacing:-.015em;line-height:1.2;padding:0;margin-bottom:8px}
-.q-step .hint{color:var(--mute);font-size:14.5px;margin:0 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;cursor:pointer;user-select:none;
-  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
-.chip span:active{transform:scale(.97)}
-.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.chip input:not(:checked)+span:hover{border-color:var(--blue);color:var(--blue)}}
-.field{display:block;margin-bottom:16px}
-.field label{display:block;font-size:13.5px;font-weight:500;margin-bottom:6px}
-.field label em{font-style:normal;font-weight:400;color:var(--mute)}
-.field input,.field textarea{width:100%;font:400 16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;transition:border-color .2s ease,box-shadow .2s ease}
-.field textarea{min-height:150px;resize:vertical;line-height:1.5}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,79,181,.14)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.err{display:block;min-height:20px;color:#B42318;font-size:13px;margin-top:6px}
-.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
-.q-nav .back{background:none;color:var(--mute);padding:0 6px}
-.q-nav .back[hidden]{display:inline-flex;visibility:hidden}
-.q-nav .next{background:var(--blue);color:#fff}
-@media (hover:hover) and (pointer:fine){.q-nav .next:hover{background:var(--blue-d)}.q-nav .back:hover{color:var(--ink)}}
-.q-done{text-align:left}
-.q-done .ok{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;margin-bottom:20px}
-.q-done p{color:var(--mute);margin:10px 0 0}
-.foot{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(72px,9vw,120px);padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:rgba(255,255,255,.65);flex-wrap:wrap}
-@media (max-width:900px){.cwrap{grid-template-columns:1fr}}
-@media (max-width:600px){.two{grid-template-columns:1fr}.q-nav .next{flex:1}}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:880px;padding:24px 0 40px}
+.c-meta{display:flex;align-items:center;gap:16px;font-size:13px;color:rgba(255,255,255,.65);margin-bottom:28px;min-height:44px}
+.c-meta .dots{display:flex;gap:6px}
+.c-meta .dots i{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);transition:background-color .4s ease}
+.c-meta .dots i.on{background:#fff}
+.c-back{background:none;border:0;color:rgba(255,255,255,.75);font:500 13px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 4px;margin-left:auto;transition:color .2s ease,opacity .2s ease}
+.c-back[hidden]{display:block;visibility:hidden}
+@media (hover:hover) and (pointer:fine){.c-back:hover{color:#fff}}
+.c-stage{display:grid}
+.c-q{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(24px);
+  transition:opacity .3s ease,transform .45s var(--ease-out),visibility 0s linear .45s}
+.c-q.out{transform:translateY(-24px)}
+.c-q.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .18s,transform .7s var(--ease-out) .18s,visibility 0s}
+.c-q h2{font-size:clamp(34px,4.6vw,60px);line-height:1.06;letter-spacing:-.035em}
+.c-q h2 span{color:var(--sky)}
+.c-q .hint{color:rgba(255,255,255,.7);font-size:15px;margin:14px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-size:16px;cursor:pointer;user-select:none;
+  transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .16s var(--ease-out)}
+.pill span:active{transform:scale(.97)}
+.pill input:checked+span{background:#fff;color:var(--blue);box-shadow:none}
+.pill input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.pill input:not(:checked)+span:hover{box-shadow:inset 0 0 0 1px #fff}}
+.line{display:block;width:100%;margin-top:36px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;
+  font:300 clamp(22px,2.4vw,30px)/1.35 Inter,sans-serif;letter-spacing:-.01em;padding:10px 0 14px;border-radius:0;resize:none;transition:border-color .25s ease}
+.line::placeholder{color:rgba(255,255,255,.4)}
+.line:focus{outline:0;border-bottom-color:#fff}
+textarea.line{min-height:60px;max-height:260px;overflow:auto}
+.c-err{display:block;min-height:22px;margin-top:10px;font-size:14px;color:#FFD3CC}
+.c-act{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.c-act .btn{background:#fff;color:var(--blue)}
+@media (hover:hover) and (pointer:fine){.c-act .btn:hover{background:var(--tint)}}
+.c-act .btn[disabled]{opacity:.6;cursor:default}
+.c-act kbd{font:400 13px Inter,sans-serif;color:rgba(255,255,255,.6)}
+.sum{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.sum li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+.sum li span{color:rgba(255,255,255,.65);font-size:13px}
+.sum li p{margin:0;overflow-wrap:anywhere}
+.sum li button{background:none;border:0;color:var(--sky);font:500 13px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.foot{display:flex;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:rgba(255,255,255,.65);flex-wrap:wrap}
+@media (max-width:600px){.sum li{grid-template-columns:1fr auto}.sum li span{grid-column:1/-1}.c-act .btn{width:100%}.c-act kbd{display:none}}
 </style>
 <section class="contact" id="contacto">
   <div class="wrap">
-    <span class="lbl eyebrow" data-reveal>Contacto</span>
-    <div class="cwrap">
-      <div>
-        <h2 data-reveal>Contame qué se <span>repite en tu empresa.</span></h2>
-        <p class="lead" data-reveal style="--d:80ms">Cuatro preguntas rápidas y te respondo con una primera idea de qué se puede automatizar u ordenar.</p>
-        <p class="alt" data-reveal style="--d:140ms">¿Preferís escribir directo? <a class="ul" href="mailto:hola@mauriciomonta.dev">hola@mauriciomonta.dev</a></p>
+    <span class="lbl eyebrow">Contacto</span>
+    <form class="chat" id="chat" novalidate>
+      <div class="c-meta"><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span id="c-count">1 de 4</span><button type="button" class="c-back" id="c-back" hidden>← Atrás</button></div>
+      <div class="c-stage" aria-live="polite">
+        <div class="c-q on" data-key="servicio">
+          <h2>¿En qué te <span>puedo ayudar?</span></h2>
+          <p class="hint">Podés elegir más de una opción.</p>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="servicio" value="Automatizar procesos"><span>Automatizar procesos</span></label>
+            <label class="pill"><input type="checkbox" name="servicio" value="Herramienta a medida"><span>Herramienta a medida</span></label>
+            <label class="pill"><input type="checkbox" name="servicio" value="Infraestructura IT"><span>Infraestructura IT</span></label>
+            <label class="pill"><input type="checkbox" name="servicio" value="Soporte mensual"><span>Soporte mensual</span></label>
+            <label class="pill"><input type="checkbox" name="servicio" value="Todavía no lo sé"><span>Todavía no lo sé</span></label>
+          </div>
+        </div>
+        <div class="c-q" data-key="detalle">
+          <h2>¿Qué te gustaría <span>resolver?</span></h2>
+          <p class="hint">Una tarea que se repite, una herramienta que no cierra, lo que te esté trabando.</p>
+          <label class="sr" for="c-detalle">Qué te gustaría resolver</label>
+          <textarea class="line" id="c-detalle" name="detalle" rows="1" placeholder="Cargamos los pedidos a mano en una planilla…"></textarea>
+        </div>
+        <div class="c-q" data-key="nombre">
+          <h2>¿Cómo <span>te llamás?</span></h2>
+          <p class="hint">Si querés, sumá tu empresa.</p>
+          <label class="sr" for="c-nombre">Nombre y empresa</label>
+          <input class="line" id="c-nombre" name="nombre" autocomplete="name" placeholder="Nombre, empresa">
+        </div>
+        <div class="c-q" data-key="email">
+          <h2>¿A qué email <span>te respondo?</span></h2>
+          <p class="hint">Solo lo uso para contestarte.</p>
+          <label class="sr" for="c-email">Email</label>
+          <input class="line" id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com">
+        </div>
+        <div class="c-q" data-key="resumen">
+          <h2>Todo listo. <span>¿Te escribo?</span></h2>
+          <ul class="sum" id="c-sum"></ul>
+        </div>
+        <div class="c-q" data-key="enviado" tabindex="-1">
+          <h2>Gracias, <span id="c-thanks-name">recibí tu consulta.</span></h2>
+          <p class="hint" id="c-thanks-text">Te respondo por email a la brevedad.</p>
+        </div>
       </div>
-
-      <form class="quiz" id="quiz" novalidate data-reveal style="--d:120ms">
-        <div id="q-body">
-          <div class="q-top"><span id="q-count">Pregunta 1 de 4</span><span id="q-name">Servicio</span></div>
-          <div class="q-bar" aria-hidden="true"><i id="q-fill"></i></div>
-          <div class="q-steps">
-            <fieldset class="q-step on" data-name="Servicio">
-              <legend>¿En qué te puedo ayudar?</legend>
-              <p class="hint">Podés elegir más de una opción.</p>
-              <div class="chips">
-                <label class="chip"><input type="checkbox" name="servicio" value="Automatizar procesos"><span>Automatizar procesos</span></label>
-                <label class="chip"><input type="checkbox" name="servicio" value="Herramienta a medida"><span>Herramienta a medida</span></label>
-                <label class="chip"><input type="checkbox" name="servicio" value="Infraestructura IT"><span>Infraestructura IT</span></label>
-                <label class="chip"><input type="checkbox" name="servicio" value="Soporte mensual"><span>Soporte mensual</span></label>
-                <label class="chip"><input type="checkbox" name="servicio" value="No estoy seguro"><span>No estoy seguro</span></label>
-              </div>
-              <span class="err" id="err-servicio" role="alert"></span>
-            </fieldset>
-
-            <fieldset class="q-step" data-name="Empresa">
-              <legend>¿Cuántas personas trabajan en tu empresa?</legend>
-              <p class="hint">Me ayuda a dimensionar la propuesta.</p>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="equipo" value="1 a 5"><span>1 a 5</span></label>
-                <label class="chip"><input type="radio" name="equipo" value="6 a 20"><span>6 a 20</span></label>
-                <label class="chip"><input type="radio" name="equipo" value="21 a 50"><span>21 a 50</span></label>
-                <label class="chip"><input type="radio" name="equipo" value="Más de 50"><span>Más de 50</span></label>
-              </div>
-              <span class="err" id="err-equipo" role="alert"></span>
-            </fieldset>
-
-            <fieldset class="q-step" data-name="Situación">
-              <legend>¿Qué te gustaría resolver?</legend>
-              <p class="hint">Contame qué tarea se repite, qué herramienta usan o qué te está trabando.</p>
-              <div class="field">
-                <label for="detalle" class="sr">Detalle</label>
-                <textarea id="detalle" name="detalle" placeholder="Por ejemplo: cargamos los pedidos a mano en una planilla y después los pasamos al sistema de facturación."></textarea>
-                <span class="err" id="err-detalle" role="alert"></span>
-              </div>
-            </fieldset>
-
-            <fieldset class="q-step" data-name="Contacto">
-              <legend>¿Cómo te contacto?</legend>
-              <p class="hint">Te respondo por correo o por WhatsApp, como prefieras.</p>
-              <div class="two">
-                <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name"><span class="err" id="err-nombre" role="alert"></span></div>
-                <div class="field"><label for="empresa">Empresa <em>(opcional)</em></label><input id="empresa" name="empresa" autocomplete="organization"><span class="err"></span></div>
-                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"><span class="err" id="err-email" role="alert"></span></div>
-                <div class="field"><label for="tel">WhatsApp <em>(opcional)</em></label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"><span class="err"></span></div>
-              </div>
-            </fieldset>
-          </div>
-          <div class="q-nav">
-            <button type="button" class="btn back" id="q-back" hidden>Atrás</button>
-            <button type="submit" class="btn next" id="q-next">Siguiente <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          </div>
-        </div>
-        <div class="q-done" id="q-done" hidden tabindex="-1">
-          <span class="ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg></span>
-          <h3 id="q-done-title">Tu consulta está lista</h3>
-          <p id="q-done-text">Se abrió tu programa de correo con la consulta armada; solo tenés que enviarla. Si no se abrió, escribime a hola@mauriciomonta.dev.</p>
-        </div>
-      </form>
-    </div>
-    <div class="foot"><span>© 2026 Mauricio Monta · IT y automatización · Buenos Aires</span><a class="ul" href="mailto:hola@mauriciomonta.dev">hola@mauriciomonta.dev</a></div>
+      <span class="c-err" id="c-err" role="alert"></span>
+      <div class="c-act" id="c-act">
+        <button type="submit" class="btn" id="c-next">Siguiente <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <kbd id="c-kbd">o presioná Enter ↵</kbd>
+      </div>
+    </form>
+    <div class="foot"><span>© 2026 Mauricio Monta · IT y automatización · Buenos Aires</span><span>mauriciomonta.dev</span></div>
   </div>
 </section>
 </main>
@@ -427,74 +404,86 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: .3 }).observe(document.getElementById('nodes'));
   if (reduce) stop();
 
-  // Cuestionario de contacto
-  const form = document.getElementById('quiz');
-  const steps = [...form.querySelectorAll('.q-step')];
-  const back = document.getElementById('q-back'), next = document.getElementById('q-next');
-  const count = document.getElementById('q-count'), label = document.getElementById('q-name'), fill = document.getElementById('q-fill');
-  let s = 0;
-  const setErr = (id, msg) => { const el = document.getElementById(id); if (el) el.textContent = msg; };
-  const validate = n => {
-    form.querySelectorAll('.err').forEach(e => e.textContent = '');
-    if (n === 0 && !form.querySelector('[name=servicio]:checked')) { setErr('err-servicio', 'Elegí al menos una opción.'); return false; }
-    if (n === 1 && !form.querySelector('[name=equipo]:checked')) { setErr('err-equipo', 'Elegí una opción.'); return false; }
-    if (n === 2 && form.detalle.value.trim().length < 10) { setErr('err-detalle', 'Contame un poco más, aunque sea en una línea.'); form.detalle.focus(); return false; }
-    if (n === 3) {
-      let ok = true;
-      if (!form.nombre.value.trim()) { setErr('err-nombre', 'Decime tu nombre.'); ok = false; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) { setErr('err-email', 'Revisá el email.'); ok = false; }
-      if (!ok) (form.nombre.value.trim() ? form.email : form.nombre).focus();
-      return ok;
-    }
-    return true;
+  // Contacto conversacional
+  const chat = document.getElementById('chat');
+  const qs = [...chat.querySelectorAll('.c-q')];
+  const dots = [...chat.querySelectorAll('.dots i')];
+  const cBack = document.getElementById('c-back'), cNext = document.getElementById('c-next');
+  const cCount = document.getElementById('c-count'), cErr = document.getElementById('c-err');
+  const cAct = document.getElementById('c-act'), cKbd = document.getElementById('c-kbd');
+  const detalle = document.getElementById('c-detalle'), nombre = document.getElementById('c-nombre'), email = document.getElementById('c-email');
+  const QUESTIONS = 4, SUMMARY = 4, SENT = 5;
+  let q = 0, sending = false;
+  const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const grow = () => { detalle.style.height = 'auto'; detalle.style.height = detalle.scrollHeight + 'px'; };
+  detalle.addEventListener('input', grow);
+  const data = () => ({
+    servicio: [...chat.querySelectorAll('[name=servicio]:checked')].map(c => c.value),
+    detalle: detalle.value.trim(), nombre: nombre.value.trim(), email: email.value.trim()
+  });
+  const check = n => {
+    const d = data();
+    if (n === 0 && !d.servicio.length) return 'Elegí al menos una opción.';
+    if (n === 1 && d.detalle.length < 10) return 'Contame un poco más, aunque sea en una línea.';
+    if (n === 2 && d.nombre.length < 2) return 'Decime tu nombre.';
+    if (n === 3 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return 'Revisá el email.';
+    return '';
   };
-  const go = n => {
-    steps.forEach((st, k) => { st.classList.toggle('on', k === n); st.classList.toggle('past', k < n); st.inert = k !== n; });
-    s = n;
-    count.textContent = `Pregunta ${n + 1} de ${steps.length}`;
-    label.textContent = steps[n].dataset.name;
-    fill.style.transform = `scaleX(${(n + 1) / steps.length})`;
-    back.hidden = n === 0;
-    next.firstChild.textContent = n === steps.length - 1 ? 'Enviar consulta ' : 'Siguiente ';
-    const first = steps[n].querySelector('textarea, input:not([type=checkbox]):not([type=radio])');
-    if (first && n > 0) setTimeout(() => first.focus({ preventScroll: true }), 350);
+  const summary = () => {
+    const d = data();
+    const rows = [['Necesita', d.servicio.join(', '), 0], ['Quiere resolver', d.detalle, 1], ['Nombre', d.nombre, 2], ['Email', d.email, 3]];
+    const ul = document.getElementById('c-sum'); ul.textContent = '';
+    rows.forEach(([k, v, n]) => {
+      const li = document.createElement('li');
+      const s = document.createElement('span'); s.textContent = k;
+      const p = document.createElement('p'); p.textContent = v;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Editar'; b.addEventListener('click', () => show(n));
+      li.append(s, p, b); ul.append(li);
+    });
   };
-  steps.forEach((st, k) => st.inert = k !== 0);
-  back.addEventListener('click', () => go(Math.max(0, s - 1)));
-  form.querySelectorAll('[name=equipo]').forEach(r => r.addEventListener('change', () => setTimeout(() => validate(1) && go(2), 250)));
-
-  // Envío: por ahora arma el correo. Para conectar un backend, reemplazar el cuerpo de sendInquiry.
-  async function sendInquiry(data) {
-    const body = [
-      `Servicio: ${data.servicio.join(', ')}`,
-      `Tamaño del equipo: ${data.equipo}`,
-      '', 'Qué quiere resolver:', data.detalle, '',
-      `Nombre: ${data.nombre}`, `Empresa: ${data.empresa || '-'}`, `Email: ${data.email}`, `WhatsApp: ${data.tel || '-'}`
-    ].join('\n');
-    const subject = `Consulta web — ${data.nombre}${data.empresa ? ' (' + data.empresa + ')' : ''}`;
-    window.location.href = `mailto:hola@mauriciomonta.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return { via: 'mailto' };
+  function show(n) {
+    qs.forEach((el, k) => { el.classList.toggle('on', k === n); el.classList.toggle('out', k < n); el.inert = k !== n; });
+    q = n; cErr.textContent = '';
+    dots.forEach((d, k) => d.classList.toggle('on', k <= Math.min(n, QUESTIONS - 1)));
+    cCount.textContent = n < QUESTIONS ? `${n + 1} de ${QUESTIONS}` : n === SUMMARY ? 'Revisá y enviá' : 'Enviado';
+    cBack.hidden = n === 0 || n === SENT;
+    cAct.hidden = n === SENT;
+    cKbd.hidden = n === SUMMARY;
+    cNext.innerHTML = (n === SUMMARY ? 'Enviar consulta ' : 'Siguiente ') + arrow;
+    if (n === SUMMARY) summary();
+    const field = qs[n].querySelector('.line');
+    if (field) setTimeout(() => { field.focus({ preventScroll: true }); if (field === detalle) grow(); }, 380);
+    if (n === SENT) setTimeout(() => qs[n].focus({ preventScroll: true }), 380);
   }
+  qs.forEach((el, k) => el.inert = k !== 0);
+  cBack.addEventListener('click', () => show(Math.max(0, q - 1)));
+  detalle.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chat.requestSubmit(); } });
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!validate(s)) return;
-    if (s < steps.length - 1) { go(s + 1); return; }
-    const data = {
-      servicio: [...form.querySelectorAll('[name=servicio]:checked')].map(c => c.value),
-      equipo: form.querySelector('[name=equipo]:checked').value,
-      detalle: form.detalle.value.trim(),
-      nombre: form.nombre.value.trim(), empresa: form.empresa.value.trim(),
-      email: form.email.value.trim(), tel: form.tel.value.trim()
-    };
-    next.disabled = true;
+  // Envío: POST a /api/contact (función de Vercel). Si todavía no está configurada, abre el correo con la consulta armada.
+  async function sendInquiry(d) {
     try {
-      await sendInquiry(data);
-      document.getElementById('q-body').hidden = true;
-      const done = document.getElementById('q-done'); done.hidden = false; done.focus();
-    } catch (err) {
-      setErr('err-email', 'No se pudo preparar la consulta. Escribime a hola@mauriciomonta.dev.');
-    } finally { next.disabled = false; }
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      if (r.ok) return 'api';
+    } catch (e) { /* sin backend */ }
+    const body = `Necesito: ${d.servicio.join(', ')}\n\nQuiero resolver:\n${d.detalle}\n\nNombre: ${d.nombre}\nEmail: ${d.email}`;
+    window.location.href = `mailto:hola@mauriciomonta.dev?subject=${encodeURIComponent('Consulta web — ' + d.nombre)}&body=${encodeURIComponent(body)}`;
+    return 'mailto';
+  }
+  chat.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    if (q < QUESTIONS) { const msg = check(q); if (msg) { cErr.textContent = msg; return; } show(q + 1); return; }
+    if (q === SUMMARY) {
+      sending = true; cNext.disabled = true; cNext.textContent = 'Enviando…';
+      const d = data();
+      const via = await sendInquiry(d);
+      document.getElementById('c-thanks-name').textContent = d.nombre.split(/[ ,]/)[0] + '.';
+      document.getElementById('c-thanks-text').textContent = via === 'api'
+        ? 'Recibí tu consulta. Te respondo por email a la brevedad.'
+        : 'Se abrió tu correo con la consulta armada: solo falta que la envíes. Si no se abrió, escribime a hola@mauriciomonta.dev.';
+      sending = false; cNext.disabled = false;
+      show(SENT);
+    }
   });
 });
 </script>
