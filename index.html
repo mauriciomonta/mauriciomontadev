@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = id === '#top' ? document.body : document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { offset: id === '#top' ? 0 : -76 });
+    if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { offset: 0 });
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
   }));
