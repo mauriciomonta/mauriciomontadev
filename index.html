@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const onBlue = blues.some(b => { const r = b.getBoundingClientRect(); return r.top < 76 && r.bottom > 76; });
     nav.classList.toggle('solid', !onBlue);
   };
-  addEventListener('scroll', navState, { passive: true }); navState();
+  addEventListener('scroll', navState, { passive: true }); if (lenis) lenis.on('scroll', navState); navState(); setTimeout(navState, 400);
 
   // Entrada y salida al hacer scroll
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)),
