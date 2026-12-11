@@ -1,0 +1,43 @@
+---
+import { nav } from '@/data/site';
+---
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Mauricio Monta, inicio">Mauricio<b>Monta</b></a>
+    <nav aria-label="Principal">
+      <ul>{nav.map((l) => <li><a class="ul" href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn" href="#contacto">Escribime</a>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color .3s ease, box-shadow .3s ease, color .3s ease; }
+  .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .nav.solid { background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  .mark { font-size: 19px; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+  .mark b { font-weight: 300; color: var(--sky); transition: color .3s ease; }
+  .nav.solid .mark b { color: var(--blue); }
+  ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; opacity: .85; }
+  .btn { min-height: 42px; padding: 0 20px; background: #fff; color: var(--blue); }
+  .nav.solid .btn { background: var(--blue); color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { background: var(--tint); }
+    .nav.solid .btn:hover { background: var(--blue-d); }
+  }
+  @media (max-width: 860px) { nav { display: none; } }
+</style>
+
+<script>
+  // La barra es transparente sobre los bloques azules y blanca sobre el resto.
+  const nav = document.getElementById('nav')!;
+  const blues = [...document.querySelectorAll<HTMLElement>('[data-tone="blue"]')];
+  const update = () => {
+    const onBlue = blues.some((b) => { const r = b.getBoundingClientRect(); return r.top < 76 && r.bottom > 76; });
+    nav.classList.toggle('solid', !onBlue);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('load', update);
+  update();
+</script>

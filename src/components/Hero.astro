@@ -1,0 +1,34 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section class="hero" id="top" data-tone="blue">
+  <div class="wrap">
+    <h1 data-enter style="--i:0">IT y automatización de procesos <span>para empresas.</span></h1>
+    <p data-enter style="--i:1">
+      Automatizo tareas repetitivas, desarrollo herramientas a medida y gestiono la infraestructura IT de
+      empresas en Buenos Aires, para que el equipo trabaje en lo que importa.
+    </p>
+    <div class="cta" data-enter style="--i:2">
+      <a class="btn pri" href="#contacto">Contame qué necesitás <Arrow /></a>
+      <a class="btn sec" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--blue); color: #fff; min-height: 100svh; padding: 0; display: flex; }
+  .wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; padding-top: 120px; padding-bottom: 96px; }
+  h1 { font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: -.045em; max-width: 1050px; }
+  h1 span { color: var(--sky); }
+  p { font-size: clamp(19px, 1.8vw, 23px); font-weight: 300; line-height: 1.5; max-width: 600px; margin: 36px 0 0; color: rgba(255,255,255,.9); }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+  .pri { background: #fff; color: var(--blue); }
+  .sec { color: #fff; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+  @media (hover: hover) and (pointer: fine) {
+    .pri:hover { background: var(--tint); }
+    .sec:hover { background: rgba(255,255,255,.08); }
+  }
+  [data-enter] { opacity: 0; transform: translateY(18px); animation: enter 1s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+  @keyframes enter { to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) { .cta .btn { width: 100%; } }
+</style>

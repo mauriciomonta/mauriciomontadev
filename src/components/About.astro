@@ -1,0 +1,37 @@
+---
+import { values } from '@/data/site';
+---
+<section id="sobre-mi">
+  <div class="wrap">
+    <span class="lbl eyebrow" data-reveal>Sobre mí</span>
+    <div class="grid">
+      <h2 data-reveal>Un solo contacto para toda la parte técnica</h2>
+      <div>
+        <p class="txt" data-reveal>
+          Soy Mauricio Monta, desarrollador y fundador técnico. Construyo plataformas web, sistemas internos y
+          automatizaciones, para proyectos propios y para empresas.
+        </p>
+        <p class="txt" data-reveal style="--d:80ms">
+          Trabajo como el área de IT de las empresas que no necesitan, o todavía no tienen, un equipo técnico propio:
+          alguien que entiende el negocio y se ocupa de que la tecnología ayude en vez de trabar.
+        </p>
+        <div class="rows">
+          {values.map((v, i) => (
+            <div class="row" data-reveal style={`--d:${i * 60}ms`}><h3>{v.title}</h3><p>{v.text}</p></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(40px,7vw,120px); align-items: start; }
+  .txt { font-size: clamp(18px,1.5vw,20px); font-weight: 300; margin: 0 0 20px; max-width: 620px; }
+  .rows { border-top: 1px solid var(--line); margin-top: 40px; }
+  .row { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .row h3 { font-size: 17px; }
+  .row p { margin: 0; color: var(--mute); font-size: 15.5px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: 6px; } }
+</style>

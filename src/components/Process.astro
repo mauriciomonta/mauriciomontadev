@@ -1,0 +1,37 @@
+---
+import { steps, modes } from '@/data/site';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<section id="proceso">
+  <div class="wrap">
+    <span class="lbl eyebrow" data-reveal>Cómo trabajo</span>
+    <h2 data-reveal>Primero entiendo, después automatizo</h2>
+    <p class="lead" data-reveal style="--d:80ms">
+      Antes de proponer una herramienta, miro cómo trabaja tu equipo hoy. Así lo que hago resuelve un problema real y se usa.
+    </p>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li data-reveal style={`--d:${i * 80}ms`}><span class="num">{pad(i)}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+      ))}
+    </ol>
+    <div class="modes">
+      {modes.map((m, i) => (
+        <div class="mode" data-reveal style={`--d:${i * 80}ms`}><span class="lbl">{m.label}</span><h3>{m.title}</h3><p>{m.text}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; margin: clamp(56px,7vw,88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(28px,3vw,48px); border-top: 1px solid var(--line); }
+  .steps li { position: relative; padding-top: 30px; }
+  .steps li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+  .steps p { color: var(--mute); font-size: 15.5px; margin: 12px 0 0; }
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: clamp(56px,7vw,80px); }
+  .mode { background: var(--tint); border-radius: 16px; padding: clamp(24px,3vw,36px); }
+  .mode .lbl { color: var(--blue); }
+  .mode h3 { font-size: 26px; font-weight: 300; margin-top: 12px; }
+  .mode p { color: var(--mute); margin: 10px 0 0; font-size: 15.5px; max-width: 460px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+  @media (max-width: 600px) { .steps, .modes { grid-template-columns: 1fr; } }
+</style>

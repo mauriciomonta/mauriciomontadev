@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter';
+import '@/styles/global.css';
+import { site } from '@/data/site';
+
+interface Props { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${site.name} — ${site.role}`,
+  url: site.url,
+  description: 'Automatización de procesos, herramientas a medida, infraestructura IT y soporte para empresas.',
+  areaServed: ['Ciudad Autónoma de Buenos Aires', 'Gran Buenos Aires', 'Argentina'],
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'AR' },
+  founder: { '@type': 'Person', name: site.name, jobTitle: 'Consultor de IT y automatización' },
+  knowsAbout: ['Automatización de procesos', 'Integraciones', 'Bots de WhatsApp', 'Google Workspace', 'Desarrollo web', 'Soporte IT'],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#2C4FB5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <slot />
+    <script>
+      import { initSmoothScroll } from '@/scripts/smooth-scroll';
+      import { initReveal } from '@/scripts/reveal';
+      const lenis = initSmoothScroll();
+      initReveal();
+      document.dispatchEvent(new CustomEvent('site:ready', { detail: { lenis } }));
+    </script>
+  </body>
+</html>

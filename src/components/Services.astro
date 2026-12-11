@@ -1,0 +1,47 @@
+---
+import { services } from '@/data/site';
+import AutomationFlow from './AutomationFlow.astro';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<section id="servicios">
+  <div class="wrap">
+    <span class="lbl eyebrow" data-reveal>Servicios</span>
+    <h2 data-reveal>Qué hago</h2>
+    <p class="lead" data-reveal style="--d:80ms">
+      Cuatro frentes que se combinan según lo que necesita cada empresa. Podés contratar uno puntual o tenerme como tu área de IT.
+    </p>
+    <div class="cols">
+      {services.map((s, i) => (
+        <article class="col" data-reveal style={`--d:${i * 80}ms`}>
+          <span class="num">{pad(i)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <div class="auto">
+      <div data-reveal>
+        <h3 class="auto-title">Lo que hoy hace una persona, que lo haga el sistema</h3>
+        <p class="auto-text">
+          Una automatización conecta las herramientas que ya usás y resuelve sola los pasos que se repiten. El equipo interviene solo donde hace falta criterio.
+        </p>
+      </div>
+      <AutomationFlow />
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--tint); }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(28px,3vw,48px); margin-top: clamp(56px,7vw,96px); }
+  .col { border-top: 1px solid rgba(44,79,181,.2); padding-top: 22px; }
+  .col p { color: var(--mute); font-size: 15.5px; margin: 14px 0 0; }
+  .col ul { list-style: none; padding: 0; margin: 18px 0 0; font-size: 14px; }
+  .col li { padding: 7px 0; border-top: 1px solid rgba(44,79,181,.12); }
+  .auto { margin-top: clamp(96px,11vw,150px); display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: clamp(32px,5vw,72px); align-items: center; }
+  .auto-title { font-size: clamp(28px,3vw,38px); font-weight: 300; line-height: 1.12; letter-spacing: -.02em; }
+  .auto-text { color: var(--mute); margin: 18px 0 0; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: repeat(2, minmax(0,1fr)); } .auto { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+</style>
