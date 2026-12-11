@@ -14,7 +14,7 @@ import { nav } from '@/data/site';
 <style>
   .nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color .3s ease, box-shadow .3s ease, color .3s ease; }
   .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .nav.solid { background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+  .nav.solid { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
   .mark { font-size: 19px; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
   .mark b { font-weight: 300; color: var(--sky); transition: color .3s ease; }
   .nav.solid .mark b { color: var(--blue); }
