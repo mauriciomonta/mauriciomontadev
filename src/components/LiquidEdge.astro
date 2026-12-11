@@ -1,21 +1,20 @@
 ---
 /**
  * Borde inferior "liquid glass": el contenido se dispersa suavemente al llegar al pie de la pantalla.
- * Blur progresivo: cuatro capas con backdrop-filter creciente, cada una con un fundido largo que se pisa
- * con el de la siguiente, para que el desenfoque crezca sin marcar un borde. Nunca es agresivo.
+ * Blur progresivo: muchas capas finas con backdrop-filter, cada una empieza un poco más abajo y suma
+ * un poco más de desenfoque. Los escalones son tan chicos que no se ven. Nunca es agresivo.
  * Es decorativo: no recibe clics y se oculta para lectores de pantalla.
  */
-// Cada capa entra con un fundido largo y se queda: los tramos se pisan, así que no hay un borde donde empiece el blur.
-const layers = [
-  { b: 1.2, from: 0, to: 55 },
-  { b: 3, from: 20, to: 80 },
-  { b: 6, from: 45, to: 100 },
-  { b: 10, from: 70, to: 100 },
-];
-const masks = layers.map(({ from, to }) => `linear-gradient(to bottom, transparent ${from}%, #000 ${to}%)`);
+// Capas apiladas que arrancan cada vez más abajo, sin máscaras: cada una suma un poco de blur sobre la anterior.
+// Chrome aplica las máscaras de los backdrop-filter de golpe, así que el degradé se arma con muchos escalones chicos.
+const STEPS = 16;
+const layers = Array.from({ length: STEPS }, (_, i) => ({
+  top: (i / STEPS) * 100,
+  b: +(0.35 + i * 0.28).toFixed(2),
+}));
 ---
 <div class="edge" aria-hidden="true">
-  {layers.map((l, i) => <div class="blur" style={`--b:${l.b}px;--mask:${masks[i]}`}></div>)}
+  {layers.map((l) => <div class="blur" style={`--b:${l.b}px;top:${l.top}%`}></div>)}
   <div class="tint"></div>
 </div>
 
@@ -26,10 +25,8 @@ const masks = layers.map(({ from, to }) => `linear-gradient(to bottom, transpare
     pointer-events: none;
   }
   .blur {
-    position: absolute; inset: 0;
+    position: absolute; left: 0; right: 0; bottom: 0;
     backdrop-filter: blur(var(--b));
-    -webkit-mask-image: var(--mask);
-    mask-image: var(--mask);
   }
   /* Safari anterior a la 18 solo entiende la versión con prefijo; va aparte para que el minificador no la elimine. */
   @supports (-webkit-backdrop-filter: blur(1px)) and (not (backdrop-filter: blur(1px))) {
