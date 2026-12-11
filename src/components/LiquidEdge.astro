@@ -1,22 +1,21 @@
 ---
 /**
  * Borde inferior "liquid glass": el contenido se dispersa suavemente al llegar al pie de la pantalla.
- * Blur progresivo: capas con backdrop-filter creciente, cada una enmascarada a una franja que se superpone
- * con la siguiente, para que el paso de una a otra no se note. El desenfoque empieza recién en la parte
- * baja de la franja y nunca es agresivo.
+ * Blur progresivo: cuatro capas con backdrop-filter creciente, cada una con un fundido largo que se pisa
+ * con el de la siguiente, para que el desenfoque crezca sin marcar un borde. Nunca es agresivo.
  * Es decorativo: no recibe clics y se oculta para lectores de pantalla.
  */
-const layers = [0.25, 0.5, 1, 2, 3.5, 5.5, 8];
-const start = 0;                         // % de la franja donde empieza el efecto
-const span = (100 - start) / layers.length;
-const masks = layers.map((_, i) => {
-  const a = start + i * span;
-  if (i === layers.length - 1) return `linear-gradient(to bottom, transparent ${a}%, #000 ${a + span}%)`;
-  return `linear-gradient(to bottom, transparent ${a}%, #000 ${a + span}%, #000 ${a + 2 * span}%, transparent ${a + 3 * span}%)`;
-});
+// Cada capa entra con un fundido largo y se queda: los tramos se pisan, así que no hay un borde donde empiece el blur.
+const layers = [
+  { b: 1.2, from: 0, to: 55 },
+  { b: 3, from: 20, to: 80 },
+  { b: 6, from: 45, to: 100 },
+  { b: 10, from: 70, to: 100 },
+];
+const masks = layers.map(({ from, to }) => `linear-gradient(to bottom, transparent ${from}%, #000 ${to}%)`);
 ---
 <div class="edge" aria-hidden="true">
-  {layers.map((b, i) => <div class="blur" style={`--b:${b}px;--mask:${masks[i]}`}></div>)}
+  {layers.map((l, i) => <div class="blur" style={`--b:${l.b}px;--mask:${masks[i]}`}></div>)}
   <div class="tint"></div>
 </div>
 
