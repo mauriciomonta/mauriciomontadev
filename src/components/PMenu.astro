@@ -21,7 +21,9 @@ import { nav } from '@/data/site';
 
 <style>
   .pnav { position: fixed; inset: 0 0 auto; z-index: 70; display: flex; justify-content: space-between; align-items: flex-start; padding: 28px var(--edge); pointer-events: none; }
-  .name { pointer-events: auto; text-decoration: none; min-height: 42px; display: inline-flex; align-items: center; color: var(--ink); }
+  .name { pointer-events: auto; text-decoration: none; min-height: 42px; display: inline-flex; align-items: center; color: var(--ink); transition: color .3s ease; }
+  .name:global(.light) { color: #fff; }
+  .name:global(.light) .dot { color: #fff; }
   .dot { color: var(--blue); }
   .wrap-m { pointer-events: auto; position: relative; z-index: 2; width: 7rem; height: 3rem; }
   .morph {
@@ -65,4 +67,14 @@ import { nav } from '@/data/site';
   scrim.addEventListener('click', () => set(false));
   morph.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+
+  // El nombre pasa a blanco cuando queda sobre una sección oscura (contacto azul, footer negro).
+  const name = document.querySelector<HTMLElement>('.pnav .name')!;
+  const darks = [...document.querySelectorAll<HTMLElement>('[data-dark]')];
+  const tone = () => {
+    const y = name.getBoundingClientRect().top + 20;
+    name.classList.toggle('light', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  };
+  addEventListener('scroll', tone, { passive: true });
+  tone();
 </script>
