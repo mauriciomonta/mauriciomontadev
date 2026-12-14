@@ -9,7 +9,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       {steps.map((s, i) => (
         <li data-reveal style={`--d:${i * 70}ms`}>
           <span class="num">{pad(i)}</span>
-          <h3>{s.title}</h3>
+          <h3 data-split>{s.title}</h3>
           <p>{s.text}</p>
         </li>
       ))}

@@ -98,8 +98,10 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <script>
       import { initSmoothScroll } from '@/scripts/smooth-scroll';
       import { initReveal } from '@/scripts/reveal';
-      initSmoothScroll();
+      const lenis = initSmoothScroll();
       initReveal();
+      (window as unknown as { __lenis: unknown }).__lenis = lenis;
+      document.dispatchEvent(new CustomEvent('lenis:ready', { detail: lenis }));
     </script>
   </body>
 </html>

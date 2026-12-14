@@ -3,12 +3,12 @@
 <!-- Hero: tres líneas desfasadas que se corren apenas siguiendo el mouse (efecto magnético). -->
 <section class="hero" id="top">
   <h1 class="title" data-magnetic>
-    <span class="line l1" data-enter style="--i:0"><span data-m="-1">Soporte IT</span></span>
-    <span class="line l2" data-enter style="--i:1"><span data-m="1.4"><i>&amp;</i> Automatización</span></span>
-    <span class="line l3" data-enter style="--i:2"><span data-m="-.6">para pymes</span></span>
+    <span class="line l1" data-drift="-1"><span class="mask"><span class="rise" style="--i:0"><span data-m="-1">Soporte IT</span></span></span></span>
+    <span class="line l2" data-drift="1"><span class="mask"><span class="rise" style="--i:1"><span data-m="1.4"><i>&amp;</i> Automatización</span></span></span></span>
+    <span class="line l3" data-drift="-.6"><span class="mask"><span class="rise" style="--i:2"><span data-m="-.6">para pymes</span></span></span></span>
   </h1>
   <div class="foot" data-enter style="--i:3">
-    <a class="pill-btn" href="#contacto">Escribime</a>
+    <a class="pill-btn" href="#contacto" data-magnetic-btn>Escribime</a>
   </div>
 </section>
 
@@ -16,7 +16,12 @@
   .hero { position: relative; min-height: 100svh; padding: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
   .title { font-size: clamp(46px, 8.2vw, 150px); line-height: 1.1; letter-spacing: -.02em; font-weight: 400; display: flex; flex-direction: column; width: fit-content; margin: 0 auto; transform: translateX(-4%); }
   .line { display: block; white-space: nowrap; }
-  .line > span { display: inline-block; will-change: transform; }
+  .line { will-change: transform; }
+  .mask { display: block; overflow: hidden; padding-bottom: .06em; }
+  .rise { display: block; transform: translateY(110%); animation: rise 1.3s cubic-bezier(.19,1,.22,1) forwards; animation-delay: calc(var(--i) * 120ms + 150ms); }
+  [data-m] { display: inline-block; will-change: transform; }
+  @keyframes rise { to { transform: none; } }
+  :global(.rm) .rise { animation: none; transform: none; }
   .l1 { padding-left: 0; }
   .l2 { padding-left: 1.7em; }
   .l3 { padding-left: .95em; }

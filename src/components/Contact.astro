@@ -4,7 +4,7 @@ import Arrow from './Arrow.astro';
 ---
 <section class="contact" id="contacto" data-tone="blue">
   <div class="wrap">
-    <h2 class="start">¡Empecemos!</h2>
+    <h2 class="start" data-split>¡Empecemos!</h2>
     <p class="intro">¿Tenés una idea o algo que te está trabando? Contame en cuatro preguntas y te respondo con una propuesta.</p>
     <form class="chat" novalidate data-contact data-email={site.email}>
       <div class="meta">
@@ -69,7 +69,7 @@ import Arrow from './Arrow.astro';
         <div><h3>Contacto</h3><ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li>{site.city}, Argentina</li></ul></div>
         <div><h3>Servicios</h3><ul><li>Automatización de procesos</li><li>Software a medida</li><li>Infraestructura IT</li><li>Soporte IT</li></ul></div>
       </div>
-      <p class="mega" aria-hidden="true">monta.</p>
+      <p class="mega" aria-hidden="true" data-letters>monta.</p>
       <div class="legal"><span>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</span><span>mauriciomonta.dev</span></div>
     </footer>
   </div>
