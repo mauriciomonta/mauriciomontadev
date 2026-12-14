@@ -1,0 +1,35 @@
+---
+import { nav } from '@/data/site';
+---
+<header class="top" data-top>
+  <div class="bar">
+    <a class="word" href="#top">Mauricio Monta</a>
+    <nav aria-label="Principal">
+      <ul>{nav.filter((l) => l.href !== '#contacto').map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="cta-top" href="#contacto">Contacto</a>
+  </div>
+</header>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 50; background: rgba(248,248,248,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: box-shadow .3s ease; }
+  .top:global(.scrolled) { box-shadow: 0 1px 0 var(--line); }
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 68px; padding: 0 clamp(16px, 2.2vw, 32px); }
+  .word { font: 400 26px/1 var(--serif); letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+  ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  ul a { font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: opacity .2s ease; }
+  .cta-top { justify-self: end; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 6px; background: #e6e6e4; font-size: 13px; font-weight: 600; text-decoration: none; transition: background-color .2s ease, transform .16s var(--ease-out); }
+  .cta-top:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) {
+    ul:hover a:not(:hover) { opacity: .45; }
+    .cta-top:hover { background: #dadad7; }
+  }
+  @media (max-width: 760px) { nav { display: none; } .bar { grid-template-columns: 1fr auto; } .word { font-size: 22px; } }
+</style>
+
+<script>
+  const top = document.querySelector<HTMLElement>('[data-top]')!;
+  const update = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>

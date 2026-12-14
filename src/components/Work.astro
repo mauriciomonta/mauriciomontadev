@@ -1,0 +1,80 @@
+---
+import { services, steps, modes } from '@/data/site';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<section id="servicios" class="work">
+  <div class="pad grid">
+    <div class="main">
+      <h2 class="lbl eyebrow" data-reveal>Servicios</h2>
+      <div class="tiles">
+        {services.map((s, i) => (
+          <article class:list={['tile', { accent: i === 0 }]} data-reveal style={`--d:${(i % 2) * 80}ms`}>
+            <span class="big" aria-hidden="true">{pad(i)}</span>
+            <div class="info">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <ul class="tags">{s.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="modes">
+        {modes.map((m, i) => (
+          <div class="mode" data-reveal style={`--d:${i * 80}ms`}>
+            <span class="lbl">{m.label}</span>
+            <p class="mix"><strong>{m.title}.</strong> <em>{m.text}</em></p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <aside id="proceso" class="side" aria-labelledby="proceso-title">
+      <h2 id="proceso-title" class="lbl eyebrow" data-reveal>Cómo trabajo</h2>
+      <ol>
+        {steps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 60}ms`}>
+            <span class="lbl">Paso {pad(i)}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .pad { padding: 0 clamp(16px, 2.2vw, 32px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(24px, 3vw, 48px); align-items: start; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.6vw, 24px); }
+  .tile {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+    min-height: clamp(340px, 30vw, 440px); padding: clamp(22px, 2.2vw, 32px);
+    background: var(--tint); border-radius: 4px; overflow: hidden;
+    transition: transform .35s var(--ease-out);
+  }
+  .tile.accent { background: var(--blue); color: #fff; }
+  .big { font: 400 clamp(88px, 10vw, 150px)/.8 var(--serif); letter-spacing: -.04em; }
+  .tile h3 { font-size: clamp(20px, 1.7vw, 24px); }
+  .tile p { margin: 8px 0 0; font-size: 15px; color: var(--mute); max-width: 44ch; }
+  .accent p { color: rgba(255,255,255,.85); }
+  .tags { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 12px; line-height: 1; padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,.7); color: var(--ink); }
+  .accent .tags li { background: rgba(255,255,255,.16); color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-3px); } }
+
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.6vw, 24px); margin-top: clamp(16px, 1.6vw, 24px); }
+  .mode { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .mode p { margin: 10px 0 0; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; letter-spacing: -.02em; }
+  .mode strong { font-weight: 700; }
+
+  .side { position: sticky; top: 92px; }
+  .side ol { list-style: none; margin: 0; padding: 0; }
+  .side li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .side h3 { font-size: 17px; margin-top: 8px; }
+  .side p { margin: 6px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } .side { position: static; } }
+  @media (max-width: 700px) { .tiles, .modes { grid-template-columns: 1fr; } .tile { min-height: 300px; } }
+</style>

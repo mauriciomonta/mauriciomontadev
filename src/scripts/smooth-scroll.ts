@@ -18,7 +18,7 @@ export function initSmoothScroll(): Lenis | null {
       const target = id === '#top' ? null : document.querySelector<HTMLElement>(id);
       if (id !== '#top' && !target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target ?? 0);
+      if (lenis) lenis.scrollTo(target ?? 0, { offset: target ? -72 : 0 });
       else (target ?? document.body).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       history.replaceState(null, '', id);
     });

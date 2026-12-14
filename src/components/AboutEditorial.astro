@@ -1,0 +1,28 @@
+---
+import { values } from '@/data/site';
+---
+<section id="sobre-mi" class="about">
+  <div class="pad">
+    <h2 class="lbl eyebrow" data-reveal>Sobre mí</h2>
+    <p class="statement mix" data-reveal>
+      Un solo contacto para toda la parte técnica. <em>Soy Mauricio Monta, desarrollador y consultor de IT en Buenos Aires. Trabajo como el área de sistemas de las pymes que todavía no tienen un equipo técnico propio.</em>
+    </p>
+    <ul class="values">
+      {values.map((v, i) => (
+        <li data-reveal style={`--d:${i * 60}ms`}><h3>{v.title}</h3><p>{v.text}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about { padding-top: 0; }
+  .pad { padding: 0 clamp(16px, 2.2vw, 32px); }
+  .statement { margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; max-width: 26ch; text-wrap: pretty; }
+  .values { list-style: none; margin: clamp(56px, 7vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); }
+  .values li { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .values h3 { font-size: 17px; }
+  .values p { margin: 6px 0 0; font-size: 14.5px; color: var(--mute); }
+  @media (max-width: 900px) { .values { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
+</style>

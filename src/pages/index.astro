@@ -1,21 +1,19 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Nav from '@/components/Nav.astro';
-import Hero from '@/components/Hero.astro';
-import About from '@/components/About.astro';
-import Services from '@/components/Services.astro';
-import Process from '@/components/Process.astro';
+import TopNav from '@/components/TopNav.astro';
+import HeroEditorial from '@/components/HeroEditorial.astro';
+import Work from '@/components/Work.astro';
+import AboutEditorial from '@/components/AboutEditorial.astro';
 import Faq from '@/components/Faq.astro';
 import Contact from '@/components/Contact.astro';
 import LiquidEdge from '@/components/LiquidEdge.astro';
 ---
 <Base includeFaq>
-  <Nav />
+  <TopNav />
   <main id="main">
-    <Hero />
-    <About />
-    <Services />
-    <Process />
+    <HeroEditorial />
+    <AboutEditorial />
+    <Work />
     <Faq />
     <Contact />
   </main>
