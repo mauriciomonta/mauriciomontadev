@@ -1,12 +1,10 @@
 ---
 import { faqs } from '@/data/site';
+import SectionHead from './SectionHead.astro';
 ---
 <section id="preguntas" aria-labelledby="faq-title">
-  <div class="wrap grid">
-    <div>
-      <span class="lbl eyebrow" data-reveal>Preguntas frecuentes</span>
-      <h2 id="faq-title" data-reveal>Lo que suelen preguntarme</h2>
-    </div>
+  <div class="wrap">
+    <SectionHead label="Preguntas frecuentes" title="Lo que suelen preguntarme" id="faq-title" />
     <div class="list">
       {faqs.map((f, i) => (
         <details data-reveal style={`--d:${i * 50}ms`}>
@@ -20,9 +18,8 @@ import { faqs } from '@/data/site';
 
 <style>
   section { border-top: 1px solid var(--line); }
-  .grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(40px,7vw,120px); align-items: start; }
-  .list { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); }
+  .list { margin-top: clamp(48px,6vw,72px); display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px,5vw,72px); align-items: start; }
+  details { border-top: 1px solid var(--line); }
   summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding: 18px 0; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   summary h3 { font-size: 18px; }
@@ -33,5 +30,5 @@ import { faqs } from '@/data/site';
   p { margin: 0 0 22px; color: var(--mute); max-width: 620px; }
   @media (hover: hover) and (pointer: fine) { summary:hover h3 { color: var(--blue); } }
   summary h3 { transition: color .2s ease; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .list { grid-template-columns: 1fr; } }
 </style>

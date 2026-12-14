@@ -46,15 +46,6 @@ export const services = [
   },
 ];
 
-export type FlowIcon = 'mail' | 'user' | 'spark' | 'doc' | 'send';
-export const flow: { kind: string; label: string; icon: FlowIcon }[] = [
-  { kind: 'Disparador', label: 'Llega una consulta desde la web', icon: 'mail' },
-  { kind: 'CRM', label: 'Se crea el contacto', icon: 'user' },
-  { kind: 'IA', label: 'Se clasifica el pedido', icon: 'spark' },
-  { kind: 'Documento', label: 'Se arma el presupuesto', icon: 'doc' },
-  { kind: 'Aviso', label: 'Se envía y avisa al equipo', icon: 'send' },
-];
-
 export const steps = [
   { title: 'Diagnóstico', text: 'Una reunión para conocer tu operación, las herramientas que usan y dónde se pierde tiempo.' },
   { title: 'Propuesta', text: 'Te paso qué haría, en qué orden y cuánto cuesta. Arranco por lo que más tiempo ahorra.' },

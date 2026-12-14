@@ -1,14 +1,13 @@
 ---
 import { steps, modes } from '@/data/site';
+import SectionHead from './SectionHead.astro';
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <section id="proceso">
   <div class="wrap">
-    <span class="lbl eyebrow" data-reveal>Cómo trabajo</span>
-    <h2 data-reveal>Primero entiendo, después automatizo</h2>
-    <p class="lead" data-reveal style="--d:80ms">
+    <SectionHead label="Cómo trabajo" title="Primero entiendo, después automatizo">
       Antes de proponer una herramienta, miro cómo trabaja tu equipo hoy. Así lo que hago resuelve un problema real y se usa.
-    </p>
+    </SectionHead>
     <ol class="steps">
       {steps.map((s, i) => (
         <li data-reveal style={`--d:${i * 80}ms`}><span class="num">{pad(i)}</span><h3>{s.title}</h3><p>{s.text}</p></li>

@@ -1,0 +1,22 @@
+---
+/** Encabezado de sección: etiqueta arriba, título a la izquierda y bajada a la derecha, alineados abajo. */
+interface Props { label: string; title: string; id?: string }
+const { label, title, id } = Astro.props;
+const hasLead = Astro.slots.has('default');
+---
+<header class:list={['head', { solo: !hasLead }]}>
+  <span class="lbl eyebrow" data-reveal>{label}</span>
+  <h2 id={id} data-reveal>{title}</h2>
+  {hasLead && <p class="lead" data-reveal style="--d:80ms"><slot /></p>}
+</header>
+
+<style>
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .eyebrow { grid-column: 1 / -1; }
+  .solo h2 { max-width: 20ch; }
+  .lead { margin: 0; max-width: 460px; }
+  @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; }
+    .lead { margin-top: 20px; }
+  }
+</style>
