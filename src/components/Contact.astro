@@ -5,6 +5,7 @@ import Arrow from './Arrow.astro';
 <section class="contact" id="contacto" data-tone="blue">
   <div class="wrap">
     <h2 class="start">¡Empecemos!</h2>
+    <p class="intro">¿Tenés una idea o algo que te está trabando? Contame en cuatro preguntas y te respondo con una propuesta.</p>
     <form class="chat" novalidate data-contact data-email={site.email}>
       <div class="meta">
         <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
@@ -63,17 +64,23 @@ import Arrow from './Arrow.astro';
     </form>
 
     <footer class="foot">
-      <span>© {new Date().getFullYear()} {site.name} · {site.role} · {site.city}</span>
-      <span>mauriciomonta.dev</span>
+      <div class="fcols">
+        <div><h3>Sitio</h3><ul><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajo</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+        <div><h3>Contacto</h3><ul><li><a href={`mailto:${site.email}`}>{site.email}</a></li><li>{site.city}, Argentina</li></ul></div>
+        <div><h3>Servicios</h3><ul><li>Automatización de procesos</li><li>Software a medida</li><li>Infraestructura IT</li><li>Soporte IT</li></ul></div>
+      </div>
+      <p class="mega" aria-hidden="true">monta.</p>
+      <div class="legal"><span>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</span><span>mauriciomonta.dev</span></div>
     </footer>
   </div>
 </section>
 
 <style>
-  .contact { background: var(--dark); color: #fff; min-height: 100svh; display: flex; padding: 0; }
-  .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; padding-top: clamp(110px,12vw,150px); padding-bottom: clamp(96px,15vh,160px); }
-  .start { font-size: clamp(40px, 4.6vw, 64px); text-transform: uppercase; letter-spacing: -.02em; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.18); }
-  .chat { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 880px; padding: 24px 0 40px; }
+  .contact { background: var(--dark); color: #f7f7f7; padding: 0; }
+  .wrap { padding: clamp(80px, 7.8vw, 112px) calc(var(--side) - 2vw) clamp(96px, 12vh, 140px); }
+  .start { font-size: clamp(36px, 3.9vw, 56px); line-height: 1.5; text-transform: uppercase; font-weight: 400; letter-spacing: 0; }
+  .intro { margin: 8px 0 0; max-width: 42em; }
+  .chat { max-width: 880px; padding: clamp(48px, 6vw, 88px) 0 clamp(56px, 6vw, 96px); }
 
   .meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: rgba(255,255,255,.85); margin-bottom: 28px; min-height: 44px; }
   .dots { display: flex; gap: 6px; }
@@ -115,7 +122,15 @@ import Arrow from './Arrow.astro';
   .sum :global(p) { margin: 0; overflow-wrap: anywhere; }
   .sum :global(button) { background: none; border: 0; color: #fff; text-decoration: underline; font: 500 13px var(--font); cursor: pointer; min-height: 44px; padding: 0; }
 
-  .foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; color: rgba(255,255,255,.85); flex-wrap: wrap; }
+  .foot { border-top: 1px solid rgba(255,255,255,.2); padding-top: clamp(48px, 6vw, 88px); }
+  .fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 40px clamp(32px, 6vw, 96px); padding-left: 1vw; }
+  .fcols h3 { font-size: clamp(24px, 2.4vw, 35px); font-weight: 400; margin-bottom: 14px; }
+  .fcols ul { list-style: none; margin: 0; padding: 0; font-size: .95em; }
+  .fcols li { padding: 3px 0; color: rgba(247,247,247,.85); }
+  .fcols a { text-decoration: none; display: inline-flex; min-height: 32px; align-items: center; }
+  .mega { margin: clamp(48px, 7vw, 110px) 0 0; font-size: clamp(80px, 11.6vw, 200px); line-height: 1.1; letter-spacing: -.02em; }
+  .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); font-size: .75em; color: rgba(247,247,247,.85); }
+  @media (max-width: 700px) { .fcols { grid-template-columns: 1fr; } }
 
   @media (hover: hover) and (pointer: fine) {
     .back:hover { color: #fff; }

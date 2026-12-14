@@ -1,23 +1,25 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Nav from '@/components/Nav.astro';
+import PMenu from '@/components/PMenu.astro';
 import PHero from '@/components/PHero.astro';
 import PIntro from '@/components/PIntro.astro';
 import PServices from '@/components/PServices.astro';
 import PProcess from '@/components/PProcess.astro';
+import PModes from '@/components/PModes.astro';
 import Faq from '@/components/Faq.astro';
 import Contact from '@/components/Contact.astro';
-import LiquidEdge from '@/components/LiquidEdge.astro';
+import Cursor from '@/components/Cursor.astro';
 ---
 <Base includeFaq>
-  <Nav />
+  <PMenu />
   <main id="main">
     <PHero />
     <PIntro />
     <PServices />
     <PProcess />
+    <PModes />
     <Faq />
     <Contact />
   </main>
-  <LiquidEdge />
+  <Cursor />
 </Base>

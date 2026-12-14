@@ -1,0 +1,61 @@
+---
+import { nav } from '@/data/site';
+---
+<!-- Nav fijo: nombre a la izquierda y una píldora "menú +" que abre un panel oscuro desde la esquina. -->
+<header class="pnav">
+  <a class="name" href="#top">mauricio monta.</a>
+  <div class="menu" data-menu data-open="false">
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="pmenu-panel" data-menu-toggle>
+      <span data-menu-label>menú</span><span class="plus" aria-hidden="true"></span>
+    </button>
+    <nav class="panel" id="pmenu-panel" aria-label="Principal">
+      <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="scrim" data-menu-scrim aria-hidden="true"></div>
+</header>
+
+<style>
+  .pnav { position: fixed; inset: 0 0 auto; z-index: 70; display: flex; justify-content: space-between; align-items: flex-start; padding: 26px var(--edge); pointer-events: none; }
+  .name { pointer-events: auto; font-size: var(--fs); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); }
+  .menu { pointer-events: auto; position: relative; z-index: 2; }
+  .toggle { display: inline-flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px 0 16px; border: 0; border-radius: 999px; background: var(--dark); color: #f7f7f7; font: 400 .85em var(--font); cursor: pointer; position: relative; z-index: 2; transition: transform .16s var(--ease-out); }
+  .toggle:active { transform: scale(.96); }
+  .plus { position: relative; width: 10px; height: 10px; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 0; top: 4.5px; width: 10px; height: 1px; background: currentColor; transition: transform .4s var(--ease-out); }
+  .plus::after { transform: rotate(90deg); }
+  .menu[data-open="true"] .plus::before { transform: rotate(45deg); }
+  .menu[data-open="true"] .plus::after { transform: rotate(135deg); }
+  .panel {
+    position: absolute; top: 0; right: 0; width: 240px; padding: 56px 24px 22px; border-radius: 14px; background: var(--dark);
+    transform-origin: top right; transform: scale(.4, .15); opacity: 0; visibility: hidden;
+    transition: transform .45s cubic-bezier(.32,.72,0,1), opacity .2s ease, visibility 0s linear .45s;
+  }
+  .menu[data-open="true"] .panel { transform: none; opacity: 1; visibility: visible; transition: transform .5s cubic-bezier(.32,.72,0,1), opacity .2s ease, visibility 0s; }
+  .panel ul { list-style: none; margin: 0; padding: 0; }
+  .panel a { display: block; padding: 7px 0; color: #f7f7f7; text-decoration: none; font-size: 1.25em; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .4s var(--ease-out); }
+  .menu[data-open="true"] .panel li a { opacity: 1; transform: none; }
+  .menu[data-open="true"] .panel li:nth-child(2) a { transition-delay: .04s; }
+  .menu[data-open="true"] .panel li:nth-child(3) a { transition-delay: .08s; }
+  .menu[data-open="true"] .panel li:nth-child(4) a { transition-delay: .12s; }
+  .scrim { position: fixed; inset: 0; background: rgba(33,33,33,.45); opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 1; }
+  .scrim:global(.on) { opacity: 1; pointer-events: auto; }
+  @media (hover: hover) and (pointer: fine) { .panel a:hover { opacity: .6; } }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const btn = menu.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const label = menu.querySelector<HTMLElement>('[data-menu-label]')!;
+  const scrim = document.querySelector<HTMLElement>('[data-menu-scrim]')!;
+  const set = (open: boolean) => {
+    menu.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'cerrar' : 'menú';
+    scrim.classList.toggle('on', open);
+  };
+  btn.addEventListener('click', () => set(menu.dataset.open !== 'true'));
+  scrim.addEventListener('click', () => set(false));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+</script>

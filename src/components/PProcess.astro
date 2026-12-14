@@ -1,32 +1,33 @@
 ---
-import { steps, modes } from '@/data/site';
+import { steps } from '@/data/site';
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
-<section id="proceso">
+<section id="proceso" class="process">
   <div class="wrap">
-    <h2 class="lbl eyebrow" data-reveal>Cómo trabajo</h2>
-    <ol class="cols">
+    <h2 class="lbl eyebrow" data-reveal>¿Cómo trabajo?</h2>
+    <ol class="panels">
       {steps.map((s, i) => (
-        <li data-reveal style={`--d:${i * 70}ms`}><span class="num">{pad(i)}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        <li data-reveal style={`--d:${i * 70}ms`}>
+          <span class="num">{pad(i)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
       ))}
     </ol>
-    <div class="modes">
-      {modes.map((m, i) => (
-        <div class="mode" data-reveal style={`--d:${i * 70}ms`}><span class="lbl">{m.label}</span><h3>{m.title}</h3><p>{m.text}</p></div>
-      ))}
-    </div>
   </div>
 </section>
 
 <style>
-  .cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cols li { padding: 4px clamp(16px, 2vw, 32px) 24px; border-left: 1px solid var(--line); }
-  .cols li:first-child { padding-left: 0; border-left: 0; }
-  .cols p { margin: 10px 0 0; color: var(--mute); font-size: 15px; }
-  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(48px, 6vw, 80px); }
-  .mode { background: var(--tint); padding: clamp(24px, 3vw, 40px); }
-  .mode h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 400; margin-top: 10px; letter-spacing: -.02em; }
-  .mode p { color: var(--mute); margin: 10px 0 0; }
-  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; row-gap: 32px; } .cols li:nth-child(3) { padding-left: 0; border-left: 0; } }
-  @media (max-width: 600px) { .cols, .modes { grid-template-columns: 1fr; } .cols li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 18px; } }
+  .panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .panels li { padding: 0 clamp(18px, 2vw, 32px) clamp(40px, 5vw, 80px); border-left: 1px solid var(--line); min-height: 18vw; }
+  .panels li:first-child { border-left: 0; padding-left: 0; }
+  .num { font-size: .85em; margin-bottom: clamp(24px, 3vw, 44px); }
+  h3 { font-size: clamp(22px, 2vw, 32px); overflow-wrap: anywhere; font-weight: 400; letter-spacing: -.01em; }
+  p { margin: clamp(20px, 3vw, 44px) 0 0; max-width: 26em; }
+  @media (max-width: 900px) {
+    .panels { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .panels li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .panels li { min-height: 0; padding-bottom: 0; }
+  }
+  @media (max-width: 560px) { .panels { grid-template-columns: 1fr; } .panels li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
 </style>

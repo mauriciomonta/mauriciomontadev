@@ -4,34 +4,51 @@ import { values } from '@/data/site';
 <section id="sobre-mi" class="intro">
   <div class="wrap grid">
     <div class="txt">
-      <h2 data-reveal>Hola, soy Mauricio.</h2>
+      <p class="hi" data-reveal>¡Hola, soy Mauricio!</p>
       <p class="big" data-reveal style="--d:80ms">
-        Desarrollador y consultor de IT en Buenos Aires. Trabajo como el área de sistemas de las pymes que todavía no tienen
-        un equipo técnico propio: automatizo lo que se repite, desarrollo lo que falta y mantengo todo funcionando.
+        Desarrollador y consultor de IT en Buenos Aires. Trabajo como el área de sistemas de las pymes que todavía no
+        tienen un equipo técnico propio: automatizo lo que se repite, desarrollo lo que falta y mantengo todo funcionando.
       </p>
       <ul class="values">
         {values.map((v, i) => <li data-reveal style={`--d:${i * 60}ms`}><h3>{v.title}</h3><p>{v.text}</p></li>)}
       </ul>
     </div>
-    <!-- Retrato: reemplazar el bloque .photo por <img src="/mauricio.jpg" alt="Mauricio Monta" width="800" height="1000"> -->
-    <figure class="photo" data-reveal style="--d:120ms" aria-label="Retrato de Mauricio Monta">
-      <span aria-hidden="true">M</span>
+    <!-- Retrato: reemplazar .ph por <img src="/mauricio.jpg" alt="Mauricio Monta" width="948" height="1208" loading="lazy"> -->
+    <figure class="photo" data-parallax aria-label="Retrato de Mauricio Monta">
+      <div class="ph" data-parallax-inner><span aria-hidden="true">M</span></div>
     </figure>
   </div>
 </section>
 
 <style>
-  .intro { background: var(--tint); }
-  .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
-  h2 { font-size: clamp(26px, 2.4vw, 34px); }
-  .big { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.35; letter-spacing: -.015em; margin: 24px 0 0; max-width: 30ch; }
-  .values { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .intro { background: var(--bg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 32.9vw; gap: 6vw; align-items: center; padding-left: calc(var(--side) - 1vw); }
+  .hi, .big { font-size: clamp(20px, 2.1vw, 34px); line-height: 1.45; letter-spacing: -.01em; margin: 0; max-width: 21em; }
+  .big { margin-top: 1.4em; }
+  .values { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 640px; }
   .values li { border-top: 1px solid var(--line); padding-top: 14px; }
-  .values h3 { font-size: 16px; }
-  .values p { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
-  .photo { margin: 0; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #d9d9d9, #c8c8c8); display: grid; place-items: center; overflow: hidden; }
-  .photo span { font-size: clamp(120px, 14vw, 220px); font-weight: 300; color: rgba(33,33,33,.12); letter-spacing: -.05em; }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .photo { max-width: 420px; } }
+  .values h3 { font-size: 1em; font-weight: 500; }
+  .values p { margin: 4px 0 0; font-size: .9em; color: var(--mute); }
+  .photo { margin: 0; height: 50vw; max-height: 760px; overflow: hidden; }
+  .ph { height: 120%; margin-top: -10%; background: rgba(202,202,202,.67); display: grid; place-items: center; will-change: transform; }
+  .ph span { font-size: 16vw; font-weight: 300; color: rgba(33,33,33,.08); }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; padding-left: 0; } .photo { height: 110vw; max-height: 560px; max-width: 440px; } }
   @media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  import { prefersReducedMotion } from '@/scripts/motion';
+  // Parallax suave del retrato dentro de su marco.
+  const fig = document.querySelector<HTMLElement>('[data-parallax]')!;
+  const inner = fig.querySelector<HTMLElement>('[data-parallax-inner]')!;
+  if (!prefersReducedMotion()) {
+    const tick = () => {
+      const r = fig.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1..1 aprox.
+      inner.style.transform = `translate3d(0, ${p * -8}%, 0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>

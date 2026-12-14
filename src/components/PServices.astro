@@ -1,16 +1,19 @@
 ---
 import { services } from '@/data/site';
 const pad = (n: number) => String(n + 1).padStart(2, '0');
+const short = ['Automatización', 'Desarrollo', 'Infraestructura', 'Soporte IT'];
 ---
-<section id="servicios">
+<!-- Lista grande de servicios: número calado y nombre en mayúsculas, alternando lados.
+     Al pasar el mouse aparece una tarjeta flotante con el detalle, que sigue al cursor. -->
+<section id="servicios" class="services">
   <div class="wrap">
     <h2 class="lbl eyebrow" data-reveal>Servicios</h2>
     <ol class="list">
       {services.map((s, i) => (
-        <li class="row" data-reveal>
+        <li class:list={['row', { flip: i % 2 === 1 }]} data-reveal data-card={i}>
           <span class="n" aria-hidden="true">{pad(i)}</span>
-          <div class="body">
-            <h3>{s.title}</h3>
+          <h3 class="name">{short[i]}<span class="sr"> — {s.title}</span></h3>
+          <div class="detail">
             <p>{s.text}</p>
             <ul class="tags">{s.items.map((it) => <li>{it}</li>)}</ul>
           </div>
@@ -18,19 +21,77 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       ))}
     </ol>
   </div>
+  <div class="card" aria-hidden="true" data-float>
+    {services.map((s, i) => (
+      <div class="card-in" data-float-item={i}>
+        <span class="k">{pad(i)} — {s.title}</span>
+        <p>{s.text}</p>
+        <ul>{s.items.map((it) => <li>{it}</li>)}</ul>
+      </div>
+    ))}
+  </div>
 </section>
 
 <style>
   .list { list-style: none; margin: 0; padding: 0; }
-  .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 3.5vw, 48px) 0; border-bottom: 1px solid var(--line); }
-  .n {
-    font-size: clamp(90px, 13vw, 210px); line-height: .9; font-weight: 300; letter-spacing: .04em;
-    color: transparent; -webkit-text-stroke: 1px #c9c9c9; transition: -webkit-text-stroke-color .4s ease;
+  .row { position: relative; display: grid; grid-template-columns: 25fr 75fr; align-items: center; padding: clamp(36px, 4.6vw, 67px) 0; border-bottom: 1px solid var(--line); cursor: default; }
+  .row.flip { grid-template-columns: 75fr 25fr; }
+  .row.flip .n { order: 2; text-align: right; }
+  .row.flip .name { order: 1; text-align: left; }
+  .n { font-size: clamp(90px, 14.5vw, 240px); line-height: 1.2; font-weight: 400; letter-spacing: .06em; color: transparent; -webkit-text-stroke: 1px var(--stroke); transition: -webkit-text-stroke-color .4s ease; }
+  .name { text-align: right; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 96px); line-height: 1; font-weight: 400; letter-spacing: -.02em; transition: transform .6s var(--ease-out); }
+  .detail { display: none; grid-column: 1 / -1; order: 3; }
+  .detail p { margin: 0; color: var(--mute); }
+  .tags { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: .85em; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); }
+
+  .card { position: fixed; left: 0; top: 0; z-index: 60; width: 340px; pointer-events: none; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.92); transition: opacity .3s ease, scale .4s var(--ease-out); }
+  .card:global(.on) { opacity: 1; scale: 1.087; }
+  .card-in { display: none; background: var(--dark); color: #f7f7f7; border-radius: 12px; padding: 22px 22px 20px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); }
+  .card-in:global(.on) { display: block; }
+  .k { font-size: .8em; opacity: .6; }
+  .card-in p { margin: 10px 0 0; font-size: 1.05em; line-height: 1.4; }
+  .card-in ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-in li { font-size: .78em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover .n { -webkit-text-stroke-color: var(--ink); }
+    .row:hover .name { transform: translateX(-1.5%); }
+    .row.flip:hover .name { transform: translateX(1.5%); }
   }
-  h3 { font-size: clamp(34px, 4.6vw, 72px); font-weight: 400; line-height: 1.02; letter-spacing: -.035em; }
-  .body p { margin: 16px 0 0; color: var(--mute); max-width: 52ch; }
-  .tags { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags li { font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); }
-  @media (hover: hover) and (pointer: fine) { .row:hover .n { -webkit-text-stroke-color: var(--ink); } }
-  @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 6px; } .n { font-size: 84px; } }
+  /* En pantallas táctiles no hay tarjeta flotante: el detalle va debajo de cada fila. */
+  @media (hover: none), (max-width: 900px) {
+    .card { display: none; }
+    .detail { display: block; margin-top: 18px; }
+    .row, .row.flip { grid-template-columns: 1fr; }
+    .row.flip .n, .n { order: 0; text-align: left; font-size: 72px; line-height: 1; }
+    .row.flip .name, .name { order: 1; text-align: left; font-size: clamp(32px, 9vw, 56px); margin-top: 10px; }
+  }
 </style>
+
+<script>
+  import { prefersReducedMotion } from '@/scripts/motion';
+  // Tarjeta flotante que sigue al cursor con inercia mientras se recorre la lista.
+  const card = document.querySelector<HTMLElement>('[data-float]')!;
+  const items = [...card.querySelectorAll<HTMLElement>('[data-float-item]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-card]')];
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ease = prefersReducedMotion() ? 1 : 0.14;
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, running = false;
+    const loop = () => {
+      x += (tx - x) * ease; y += (ty - y) * ease;
+      card.style.left = `${x}px`; card.style.top = `${y}px`;
+      if (running) requestAnimationFrame(loop);
+    };
+    addEventListener('pointermove', (e) => { tx = e.clientX + 190; ty = e.clientY; }, { passive: true });
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => {
+        items.forEach((it) => it.classList.toggle('on', it.dataset.floatItem === row.dataset.card));
+        card.classList.add('on');
+        if (!running) { running = true; x = tx; y = ty; requestAnimationFrame(loop); }
+      });
+      row.addEventListener('pointerleave', () => { card.classList.remove('on'); });
+    });
+    document.querySelector('.services .list')!.addEventListener('pointerleave', () => { running = false; });
+  }
+</script>

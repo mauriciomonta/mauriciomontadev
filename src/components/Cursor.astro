@@ -1,0 +1,24 @@
+<!-- Cursor propio: un punto gris que sigue al mouse con inercia (solo con mouse). -->
+<div class="dot" aria-hidden="true" data-dot></div>
+
+<style>
+  .dot { position: fixed; left: 0; top: 0; z-index: 90; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: rgba(150,150,150,.55); pointer-events: none; opacity: 0; transition: opacity .3s ease, width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out); }
+  .dot:global(.on) { opacity: 1; }
+  .dot:global(.big) { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: rgba(150,150,150,.25); }
+  @media (hover: none) { .dot { display: none; } }
+</style>
+
+<script>
+  import { prefersReducedMotion } from '@/scripts/motion';
+  const dot = document.querySelector<HTMLElement>('[data-dot]')!;
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
+    let x = 0, y = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY; dot.classList.add('on');
+      dot.classList.toggle('big', !!(e.target as Element).closest('a, button, label, summary'));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => dot.classList.remove('on'));
+    const loop = () => { x += (tx - x) * 0.2; y += (ty - y) * 0.2; dot.style.transform = `translate3d(${x}px, ${y}px, 0)`; requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>

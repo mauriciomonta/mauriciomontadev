@@ -1,31 +1,47 @@
 ---
-import Arrow from './Arrow.astro';
 ---
+<!-- Hero: tres líneas desfasadas que se corren apenas siguiendo el mouse (efecto magnético). -->
 <section class="hero" id="top">
-  <div class="wrap inner">
-    <a class="word" href="#top">mauricio monta.</a>
-    <h1 data-enter style="--i:0">
-      <span class="l1">Automatización</span>
-      <span class="l2"><i>&amp;</i> soporte IT</span>
-      <span class="l3">para empresas</span>
-    </h1>
-    <div class="foot" data-enter style="--i:2">
-      <a class="pill-btn" href="#contacto">Contame qué necesitás <Arrow /></a>
-      <p>Buenos Aires · Presencial y remoto</p>
-    </div>
+  <h1 class="title" data-magnetic>
+    <span class="line l1" data-enter style="--i:0"><span data-m="-1">Soporte IT</span></span>
+    <span class="line l2" data-enter style="--i:1"><span data-m="1.4"><i>&amp;</i> Automatización</span></span>
+    <span class="line l3" data-enter style="--i:2"><span data-m="-.6">para pymes</span></span>
+  </h1>
+  <div class="foot" data-enter style="--i:3">
+    <a class="pill-btn" href="#contacto">Escribime</a>
   </div>
 </section>
 
 <style>
-  .hero { padding: 0; min-height: 100svh; display: flex; }
-  .inner { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: 104px; }
-  .word { font-size: 15px; text-decoration: none; display: inline-flex; min-height: 44px; align-items: flex-start; }
-  h1 { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; font-size: clamp(54px, 9.6vw, 150px); line-height: 1.04; letter-spacing: -.035em; }
-  h1 span { display: block; white-space: nowrap; }
-  h1 i { font-style: italic; font-weight: 300; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .foot p { margin: 0; font-size: 14px; color: var(--mute); }
-  [data-enter] { opacity: 0; transform: translateY(20px); animation: enter 1.1s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 120ms + 150ms); }
+  .hero { position: relative; min-height: 100svh; padding: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .title { font-size: clamp(46px, 8.2vw, 150px); line-height: 1.1; letter-spacing: -.02em; font-weight: 400; display: flex; flex-direction: column; width: fit-content; margin: 0 auto; transform: translateX(-4%); }
+  .line { display: block; white-space: nowrap; }
+  .line > span { display: inline-block; will-change: transform; }
+  .l1 { padding-left: 0; }
+  .l2 { padding-left: 1.7em; }
+  .l3 { padding-left: .95em; }
+  i { font-style: italic; font-weight: 300; margin-right: .05em; }
+  .foot { position: absolute; left: var(--edge); bottom: clamp(20px, 3vw, 44px); }
+  [data-enter] { opacity: 0; transform: translateY(24px); animation: enter 1.1s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
   @keyframes enter { to { opacity: 1; transform: none; } }
-  @media (max-width: 600px) { h1 { font-size: 11vw; } }
+  @media (max-width: 700px) {
+    .title { font-size: 10.4vw; transform: none; }
+    .l2 { padding-left: .5em; } .l3 { padding-left: 1.2em; }
+  }
 </style>
+
+<script>
+  import { prefersReducedMotion } from '@/scripts/motion';
+  // Cada línea se desplaza en X según la posición del mouse, con inercia.
+  const lines = [...document.querySelectorAll<HTMLElement>('[data-magnetic] [data-m]')];
+  if (!prefersReducedMotion() && matchMedia('(pointer: fine)').matches) {
+    let tx = 0, x = 0;
+    addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
+    const loop = () => {
+      x += (tx - x) * 0.06;
+      if (scrollY < innerHeight) lines.forEach((l) => (l.style.transform = `translate3d(${x * 28 * Number(l.dataset.m)}px,0,0)`));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+</script>

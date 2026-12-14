@@ -8,6 +8,10 @@
   --line: #dcdcdc;
   --bg: #f7f7f7;
   --dark: #212121;
+  --fs: clamp(15px, 1.161vw, 18px);      /* cuerpo fluido, como la referencia */
+  --side: max(20px, 11.6vw);           /* margen de las secciones de contenido */
+  --edge: max(20px, 3.9vw);            /* margen del nav y el hero */
+  --stroke: rgba(160,160,160,.55);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --pad: max(6vw, 20px);
   --max: 1240px;
@@ -20,7 +24,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip;
+  font: 400 var(--fs)/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 a { color: inherit; }
 h1, h2, h3 { font-weight: 400; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
@@ -28,9 +32,9 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; }
 h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
 section { padding: clamp(96px, 13vw, 168px) 0; }
 
-.wrap { padding: 0 clamp(20px, 4.5vw, 72px); }
+.wrap { padding: 0 var(--side); }
 .lbl { font-size: 14px; font-weight: 400; color: var(--mute); }
-.eyebrow { display: block; padding-bottom: 14px; margin-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.eyebrow { display: block; padding-bottom: 12px; margin: 0 calc(var(--side) * -.17) clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); font-size: .833em; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); font-weight: 300; color: var(--mute); max-width: 640px; margin: 24px 0 0; }
 .num { font-size: 14px; color: var(--mute); display: block; margin-bottom: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
