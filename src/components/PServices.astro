@@ -58,15 +58,15 @@ const short = ['Automatización', 'Desarrollo', 'Infraestructura', 'Soporte IT']
 
   .card { position: fixed; left: 0; top: 0; z-index: 60; width: 340px; pointer-events: none; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.92); transition: opacity .3s ease, scale .4s var(--ease-out); }
   .card:global(.on) { opacity: 1; scale: 1.087; }
-  .card-in { display: none; background: var(--dark); color: #f7f7f7; border-radius: 12px; padding: 22px 22px 20px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); }
+  .card-in { display: none; background: var(--blue); color: #f7f7f7; border-radius: 12px; padding: 22px 22px 20px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); }
   .card-in:global(.on) { display: block; }
-  .k { font-size: .8em; opacity: .6; }
+  .k { font-size: .8em; opacity: .75; }
   .card-in p { margin: 10px 0 0; font-size: 1.05em; line-height: 1.4; }
   .card-in ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .card-in li { font-size: .78em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .card-in li { font-size: .78em; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); }
 
   @media (hover: hover) and (pointer: fine) {
-    .row:hover .n { -webkit-text-stroke-color: var(--ink); }
+    .row:hover .n { -webkit-text-stroke-color: var(--blue); }
     .row:global(.is-in):hover .name { transform: translateX(-1.5%); }
     .row.flip:global(.is-in):hover .name { transform: translateX(1.5%); }
   }

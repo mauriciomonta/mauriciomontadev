@@ -1,6 +1,6 @@
 <!-- Pantalla de carga: fondo oscuro con el nombre, que se levanta al terminar de cargar. -->
 <div class="pre" data-pre aria-hidden="true">
-  <span class="pname"><span>mauricio monta.</span></span>
+  <span class="pname"><span>mauricio monta<b>.</b></span></span>
   <span class="bar"><i data-pre-bar></i></span>
 </div>
 
@@ -10,7 +10,8 @@
   .pname { overflow: hidden; }
   .pname span { display: block; transform: translateY(100%); animation: up .9s cubic-bezier(.19,1,.22,1) .1s forwards; }
   .bar { width: 120px; height: 1px; background: rgba(247,247,247,.15); overflow: hidden; }
-  .bar i { display: block; height: 100%; background: #f7f7f7; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+  .pname b { font-weight: inherit; color: var(--blue); }
+  .bar i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
   @keyframes up { to { transform: none; } }
   :global(.rm) .pre, :global(html:not(.js)) .pre { display: none; }
 </style>

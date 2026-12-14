@@ -4,7 +4,7 @@ import { nav } from '@/data/site';
 <!-- Nav: nombre a la izquierda y menú "morph": la misma píldora se agranda hasta ser el panel.
      La píldora es magnética (sigue al cursor cuando está encima) y vuelve con un rebote. -->
 <header class="pnav">
-  <a class="name" href="#top">mauricio monta.</a>
+  <a class="name" href="#top">mauricio monta<span class="dot">.</span></a>
   <div class="wrap-m" data-magnet data-strength="0.35">
     <div class="morph" data-menu>
       <button class="trigger" type="button" aria-expanded="false" aria-controls="pmenu-links" aria-label="Abrir menú" data-menu-toggle>
@@ -22,6 +22,7 @@ import { nav } from '@/data/site';
 <style>
   .pnav { position: fixed; inset: 0 0 auto; z-index: 70; display: flex; justify-content: space-between; align-items: flex-start; padding: 28px var(--edge); pointer-events: none; }
   .name { pointer-events: auto; text-decoration: none; min-height: 42px; display: inline-flex; align-items: center; color: var(--ink); }
+  .dot { color: var(--blue); }
   .wrap-m { pointer-events: auto; position: relative; z-index: 2; width: 7rem; height: 3rem; }
   .morph {
     position: absolute; top: 0; right: 0; width: 7rem; height: 3rem; overflow: hidden;

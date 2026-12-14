@@ -73,7 +73,7 @@ section { padding: clamp(96px, 13vw, 168px) 0; }
 .pill-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--dark); color: #f7f7f7; font: 500 15px var(--font); text-decoration: none; border: 0; cursor: pointer; transition: background-color .2s ease, transform .16s var(--ease-out); }
 .pill-btn:active { transform: scale(.97); }
 .pill-btn.light { background: #f7f7f7; color: var(--dark); }
-@media (hover: hover) and (pointer: fine) { .pill-btn:hover { background: #000; } .pill-btn.light:hover { background: #fff; } }
+@media (hover: hover) and (pointer: fine) { .pill-btn:hover { background: var(--blue); } .pill-btn.light:hover { background: #fff; } }
 
 /* ---- Motion del diseño portfolio (ver scripts/portfolio-motion.ts) ---- */
 .m-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -83,5 +83,5 @@ section { padding: clamp(96px, 13vw, 168px) 0; }
 .m-w { opacity: .14; transition: opacity .35s ease; }
 .m-w.on { opacity: 1; }
 .eyebrow { position: relative; border-bottom-color: transparent !important; }
-.eyebrow::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.19, 1, .22, 1); }
+.eyebrow::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, var(--blue) 0 72px, var(--line) 72px); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.19, 1, .22, 1); }
 .eyebrow.is-in::after, .rm .eyebrow::after { transform: none; }

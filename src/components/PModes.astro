@@ -26,10 +26,10 @@ import { modes } from '@/data/site';
   .slide:global(.on) { opacity: 1; transform: none; pointer-events: auto; }
   blockquote { margin: 0; font-size: clamp(24px, 2.4vw, 35px); line-height: 1.5; letter-spacing: -.01em; max-width: 34em; }
   figcaption { margin-top: 28px; font-size: .85em; }
-  figcaption strong { font-weight: 500; }
+  figcaption strong { font-weight: 500; color: var(--blue); }
   .arrows { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
   .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .16s var(--ease-out); }
-  .arrow.dark { background: var(--dark); color: #f7f7f7; }
+  .arrow.dark { background: var(--blue); border-color: var(--blue); color: #fff; }
   .arrow:active { transform: scale(.94); }
   @media (hover: hover) and (pointer: fine) { .arrow:not(.dark):hover { background: var(--ink); color: #f7f7f7; } }
 </style>
