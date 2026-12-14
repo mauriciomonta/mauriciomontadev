@@ -79,16 +79,20 @@ export function initPortfolioMotion() {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Botones magnéticos.
+  // Elementos magnéticos: siguen al cursor mientras está encima y vuelven con un rebote elástico.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-magnetic-btn]').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.3;
-        const y = (e.clientY - r.top - r.height / 2) * 0.4;
-        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    document.querySelectorAll<HTMLElement>('[data-magnetic-btn], [data-magnet]').forEach((el) => {
+      const k = Number(el.dataset.strength ?? 0.4);
+      el.style.transition = 'transform .7s cubic-bezier(.18,1.55,.3,1)';
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transition = 'transform .25s cubic-bezier(.22,1,.36,1)';
+        el.style.transform = `translate3d(${(e.clientX - r.left - r.width / 2) * k}px, ${(e.clientY - r.top - r.height / 2) * k}px, 0)`;
       });
-      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+      el.addEventListener('pointerleave', () => {
+        el.style.transition = 'transform .7s cubic-bezier(.18,1.55,.3,1)';
+        el.style.transform = '';
+      });
     });
   }
 }

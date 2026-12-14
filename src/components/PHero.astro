@@ -22,6 +22,8 @@
   [data-m] { display: inline-block; will-change: transform; }
   @keyframes rise { to { transform: none; } }
   :global(.rm) .rise { animation: none; transform: none; }
+  :global(.has-pre:not(.loaded)) .rise, :global(.has-pre:not(.loaded)) .foot { animation-play-state: paused; }
+  .title :global(.ml) { display: inline-block; white-space: pre; transition: transform .7s cubic-bezier(.18,1.55,.3,1); }
   .l1 { padding-left: 0; }
   .l2 { padding-left: 1.7em; }
   .l3 { padding-left: .95em; }
@@ -37,16 +39,46 @@
 
 <script>
   import { prefersReducedMotion } from '@/scripts/motion';
-  // Cada línea se desplaza en X según la posición del mouse, con inercia.
-  const lines = [...document.querySelectorAll<HTMLElement>('[data-magnetic] [data-m]')];
-  if (!prefersReducedMotion() && matchMedia('(pointer: fine)').matches) {
-    let tx = 0, x = 0;
-    addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
-    const loop = () => {
-      x += (tx - x) * 0.06;
-      if (scrollY < innerHeight) lines.forEach((l) => (l.style.transform = `translate3d(${x * 28 * Number(l.dataset.m)}px,0,0)`));
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
+  // Letras magnéticas: cada letra cerca del cursor se acerca a él y vuelve con un rebote elástico.
+  if (!prefersReducedMotion() && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const letters: HTMLElement[] = [];
+    document.querySelectorAll<HTMLElement>('[data-magnetic] [data-m]').forEach((line) => {
+      const walk = (node: Node) => {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === Node.TEXT_NODE) {
+            const frag = document.createDocumentFragment();
+            [...(n.textContent ?? '')].forEach((ch) => {
+              const s = document.createElement('span');
+              s.className = 'ml';
+              s.textContent = ch;
+              frag.append(s);
+              letters.push(s);
+            });
+            n.replaceWith(frag);
+          } else walk(n);
+        });
+      };
+      walk(line);
+    });
+    const title = document.querySelector<HTMLElement>('[data-magnetic]')!;
+    title.setAttribute('aria-label', title.textContent!.replace(/\s+/g, ' ').trim());
+    const R = 150;
+    let frame = 0;
+    addEventListener('pointermove', (e) => {
+      if (scrollY > innerHeight) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        letters.forEach((l) => {
+          const r = l.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy);
+          if (d < R) {
+            const f = (1 - d / R) * 0.45;
+            l.style.transform = `translate3d(${dx * f}px, ${dy * f}px, 0)`;
+          } else if (l.style.transform) l.style.transform = '';
+        });
+      });
+    }, { passive: true });
   }
 </script>

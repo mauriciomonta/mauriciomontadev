@@ -9,8 +9,10 @@ import PModes from '@/components/PModes.astro';
 import Faq from '@/components/Faq.astro';
 import Contact from '@/components/Contact.astro';
 import Cursor from '@/components/Cursor.astro';
+import Preloader from '@/components/Preloader.astro';
 ---
 <Base includeFaq>
+  <Preloader />
   <PMenu />
   <main id="main">
     <PHero />
