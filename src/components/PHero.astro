@@ -1,0 +1,31 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section class="hero" id="top">
+  <div class="wrap inner">
+    <a class="word" href="#top">mauricio monta.</a>
+    <h1 data-enter style="--i:0">
+      <span class="l1">Automatización</span>
+      <span class="l2"><i>&amp;</i> soporte IT</span>
+      <span class="l3">para empresas</span>
+    </h1>
+    <div class="foot" data-enter style="--i:2">
+      <a class="pill-btn" href="#contacto">Contame qué necesitás <Arrow /></a>
+      <p>Buenos Aires · Presencial y remoto</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 0; min-height: 100svh; display: flex; }
+  .inner { flex: 1; display: flex; flex-direction: column; padding-top: 28px; padding-bottom: clamp(32px, 5vh, 56px); }
+  .word { font-size: 15px; text-decoration: none; display: inline-flex; min-height: 44px; align-items: flex-start; }
+  h1 { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; font-size: clamp(54px, 9.6vw, 150px); line-height: 1.04; letter-spacing: -.035em; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 i { font-style: italic; font-weight: 300; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .foot p { margin: 0; font-size: 14px; color: var(--mute); }
+  [data-enter] { opacity: 0; transform: translateY(20px); animation: enter 1.1s var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 120ms + 150ms); }
+  @keyframes enter { to { opacity: 1; transform: none; } }
+  @media (max-width: 600px) { h1 { font-size: 11vw; } }
+</style>

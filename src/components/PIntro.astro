@@ -1,0 +1,37 @@
+---
+import { values } from '@/data/site';
+---
+<section id="sobre-mi" class="intro">
+  <div class="wrap grid">
+    <div class="txt">
+      <h2 data-reveal>Hola, soy Mauricio.</h2>
+      <p class="big" data-reveal style="--d:80ms">
+        Desarrollador y consultor de IT en Buenos Aires. Trabajo como el área de sistemas de las pymes que todavía no tienen
+        un equipo técnico propio: automatizo lo que se repite, desarrollo lo que falta y mantengo todo funcionando.
+      </p>
+      <ul class="values">
+        {values.map((v, i) => <li data-reveal style={`--d:${i * 60}ms`}><h3>{v.title}</h3><p>{v.text}</p></li>)}
+      </ul>
+    </div>
+    <!-- Retrato: reemplazar el bloque .photo por <img src="/mauricio.jpg" alt="Mauricio Monta" width="800" height="1000"> -->
+    <figure class="photo" data-reveal style="--d:120ms" aria-label="Retrato de Mauricio Monta">
+      <span aria-hidden="true">M</span>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .intro { background: var(--tint); }
+  .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
+  h2 { font-size: clamp(26px, 2.4vw, 34px); }
+  .big { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.35; letter-spacing: -.015em; margin: 24px 0 0; max-width: 30ch; }
+  .values { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .values li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .values h3 { font-size: 16px; }
+  .values p { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+  .photo { margin: 0; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #d9d9d9, #c8c8c8); display: grid; place-items: center; overflow: hidden; }
+  .photo span { font-size: clamp(120px, 14vw, 220px); font-weight: 300; color: rgba(33,33,33,.12); letter-spacing: -.05em; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .photo { max-width: 420px; } }
+  @media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
+</style>

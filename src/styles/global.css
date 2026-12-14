@@ -2,15 +2,16 @@
   --blue: #2c4fb5;
   --blue-d: #23409a;
   --sky: #a9bbea;
-  --tint: #eef1fa;
-  --ink: #14161c;
-  --mute: #5e6470;
-  --line: #e3e6ec;
-  --bg: #fff;
+  --tint: #ececec;
+  --ink: #212121;
+  --mute: #666;
+  --line: #dcdcdc;
+  --bg: #f7f7f7;
+  --dark: #212121;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --pad: max(6vw, 20px);
   --max: 1240px;
-  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Hanken Grotesk Variable', 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; }
@@ -22,16 +23,16 @@ body {
   font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 a { color: inherit; }
-h1, h2, h3 { font-weight: 300; margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2, h3 { font-weight: 400; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
 h2 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; }
-h3 { font-size: 21px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; }
+h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
 section { padding: clamp(96px, 13vw, 168px) 0; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-.lbl { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
-.eyebrow { display: block; margin-bottom: clamp(28px, 3.5vw, 44px); color: var(--blue); }
+.wrap { padding: 0 clamp(20px, 4.5vw, 72px); }
+.lbl { font-size: 14px; font-weight: 400; color: var(--mute); }
+.eyebrow { display: block; padding-bottom: 14px; margin-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); }
 .lead { font-size: clamp(18px, 1.6vw, 21px); font-weight: 300; color: var(--mute); max-width: 640px; margin: 24px 0 0; }
-.num { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--blue); display: block; margin-bottom: 18px; }
+.num { font-size: 14px; color: var(--mute); display: block; margin-bottom: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .btn {
@@ -63,3 +64,9 @@ section { padding: clamp(96px, 13vw, 168px) 0; }
   .js [data-reveal] { transform: none; transition: opacity .4s ease; }
   [data-enter] { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Botón píldora oscuro, como el de la referencia. */
+.pill-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--dark); color: #f7f7f7; font: 500 15px var(--font); text-decoration: none; border: 0; cursor: pointer; transition: background-color .2s ease, transform .16s var(--ease-out); }
+.pill-btn:active { transform: scale(.97); }
+.pill-btn.light { background: #f7f7f7; color: var(--dark); }
+@media (hover: hover) and (pointer: fine) { .pill-btn:hover { background: #000; } .pill-btn.light:hover { background: #fff; } }
