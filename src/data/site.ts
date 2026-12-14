@@ -4,9 +4,9 @@ export const site = {
   url: 'https://mauriciomonta.dev',
   email: 'hola@mauriciomonta.dev',
   city: 'Buenos Aires',
-  title: 'Automatización de procesos y soporte IT para pymes | Mauricio Monta',
+  title: 'Automatización de procesos y desarrollo de sistemas a medida | Mauricio Monta',
   description:
-    'Automatizo procesos, desarrollo software a medida y doy soporte IT a pymes y empresas de Buenos Aires. Menos tareas manuales, más orden. Presencial y remoto.',
+    'Automatización de procesos y desarrollo de sistemas a medida para pymes y empresas de Buenos Aires. Menos tareas manuales, más orden. También soporte IT.',
 };
 
 export const nav = [
@@ -30,7 +30,7 @@ export const services = [
     items: ['Integraciones entre sistemas y apps', 'Correos, avisos y reportes automáticos', 'Bots de WhatsApp para atención y ventas', 'Automatizaciones con inteligencia artificial'],
   },
   {
-    title: 'Desarrollo de software a medida',
+    title: 'Desarrollo de sistemas a medida',
     text: 'Cuando ninguna planilla ni app del mercado encaja, desarrollo el sistema que tu equipo necesita.',
     items: ['CRM y paneles internos', 'Sistemas de gestión a medida', 'Portales para clientes', 'Sitios y aplicaciones web'],
   },
@@ -58,7 +58,7 @@ export const modes = [
   { label: 'Abono mensual', title: 'Tu área de sistemas tercerizada', text: 'Soporte IT, mantenimiento y mejoras continuas, con visitas a la oficina y trabajo remoto.' },
 ];
 
-export const contactOptions = ['Automatizar procesos', 'Herramienta a medida', 'Infraestructura IT', 'Soporte mensual', 'Todavía no lo sé'];
+export const contactOptions = ['Automatizar procesos', 'Sistema a medida', 'Infraestructura IT', 'Soporte mensual', 'Todavía no lo sé'];
 
 export const faqs = [
   {

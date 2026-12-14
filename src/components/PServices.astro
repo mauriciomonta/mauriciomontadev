@@ -1,7 +1,7 @@
 ---
 import { services } from '@/data/site';
 const pad = (n: number) => String(n + 1).padStart(2, '0');
-const short = ['Automatización', 'Desarrollo', 'Infraestructura', 'Soporte IT'];
+const short = ['Automatización', 'Sistemas a medida', 'Infraestructura', 'Soporte IT'];
 ---
 <!-- Lista grande de servicios: número calado y nombre en mayúsculas, alternando lados.
      Al pasar el mouse aparece una tarjeta flotante con el detalle, que sigue al cursor. -->
@@ -39,7 +39,7 @@ const short = ['Automatización', 'Desarrollo', 'Infraestructura', 'Soporte IT']
   .row.flip .n { order: 2; text-align: right; }
   .row.flip .name { order: 1; text-align: left; }
   .n { font-size: clamp(90px, 14.5vw, 240px); line-height: 1.2; font-weight: 400; letter-spacing: .06em; color: transparent; -webkit-text-stroke: 1px var(--stroke); transition: -webkit-text-stroke-color .4s ease; }
-  .name { text-align: right; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 96px); line-height: 1; font-weight: 400; letter-spacing: -.02em; transition: transform .6s var(--ease-out); }
+  .name { text-align: right; text-transform: uppercase; font-size: clamp(34px, 5vw, 90px); line-height: 1; font-weight: 400; letter-spacing: -.02em; transition: transform .6s var(--ease-out); }
   /* Entrada: el número y el nombre llegan desde lados opuestos. */
   .row .n, .row .name { opacity: 0; transition: opacity .9s ease, transform 1.3s cubic-bezier(.19,1,.22,1), -webkit-text-stroke-color .4s ease; }
   .row .n { transform: translateX(-8vw); }

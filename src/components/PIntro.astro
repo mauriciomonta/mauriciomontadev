@@ -6,8 +6,8 @@ import { values } from '@/data/site';
     <div class="txt">
       <p class="hi" data-split>¡Hola, soy Mauricio!</p>
       <p class="big" data-scrub>
-        Desarrollador y consultor de IT en Buenos Aires. Trabajo como el área de sistemas de las pymes que todavía no
-        tienen un equipo técnico propio: automatizo lo que se repite, desarrollo lo que falta y mantengo todo funcionando.
+        Desarrollador en Buenos Aires. Automatizo los procesos que hoy se hacen a mano y desarrollo los sistemas que tu
+        empresa necesita, a medida. Y como tu área de sistemas, mantengo todo funcionando.
       </p>
       <ul class="values">
         {values.map((v, i) => <li data-reveal style={`--d:${i * 60}ms`}><h3>{v.title}</h3><p>{v.text}</p></li>)}
@@ -22,7 +22,7 @@ import { values } from '@/data/site';
 
 <style>
   .intro { background: var(--bg); }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 32.9vw; gap: 6vw; align-items: center; padding-left: calc(var(--side) - 1vw); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 32.9vw; gap: 6vw; align-items: center; }
   .hi, .big { font-size: clamp(20px, 2.1vw, 34px); line-height: 1.45; letter-spacing: -.01em; margin: 0; max-width: 21em; }
   .big { margin-top: 1.4em; }
   .values { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 640px; }
@@ -33,7 +33,7 @@ import { values } from '@/data/site';
   .ph { height: 120%; margin-top: -10%; background: rgba(202,202,202,.67); display: grid; place-items: center; will-change: transform; }
   .ph span { font-size: 16vw; font-weight: 300; color: rgba(33,33,33,.08); }
   .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; padding-left: 0; } .photo { height: 110vw; max-height: 560px; max-width: 440px; } }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .photo { height: 110vw; max-height: 560px; max-width: 440px; } }
   @media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
 </style>
 

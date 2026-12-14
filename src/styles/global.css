@@ -34,7 +34,7 @@ section { padding: clamp(96px, 13vw, 168px) 0; }
 
 .wrap { padding: 0 var(--side); }
 .lbl { font-size: 14px; font-weight: 400; color: var(--mute); }
-.eyebrow { display: block; padding-bottom: 12px; margin: 0 calc(var(--side) * -.17) clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); font-size: .833em; }
+.eyebrow { display: block; padding-bottom: 12px; margin: 0 0 clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); font-size: .833em; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); font-weight: 300; color: var(--mute); max-width: 640px; margin: 24px 0 0; }
 .num { font-size: 14px; color: var(--mute); display: block; margin-bottom: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

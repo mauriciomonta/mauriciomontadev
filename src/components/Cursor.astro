@@ -1,24 +1,32 @@
-<!-- Cursor propio: un punto gris que sigue al mouse con inercia (solo con mouse). -->
+<!-- Cursor propio: un punto que reemplaza al cursor del sistema cuando hay mouse. -->
 <div class="dot" aria-hidden="true" data-dot></div>
 
 <style>
   .dot { position: fixed; left: 0; top: 0; z-index: 90; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: rgba(44,79,181,.6); pointer-events: none; opacity: 0; transition: opacity .3s ease, width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out); }
   .dot:global(.on) { opacity: 1; }
   .dot:global(.big) { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: rgba(44,79,181,.16); }
+  .dot:global(.on-dark) { background: rgba(255,255,255,.85); }
+  .dot:global(.on-dark.big) { background: rgba(255,255,255,.22); }
   @media (hover: none) { .dot { display: none; } }
+  /* Con mouse, el punto reemplaza al cursor del sistema (salvo en campos de texto). */
+  @media (hover: hover) and (pointer: fine) {
+    :global(html.has-dot), :global(html.has-dot *) { cursor: none !important; }
+    :global(html.has-dot input), :global(html.has-dot textarea) { cursor: text !important; }
+  }
 </style>
 
 <script>
   import { prefersReducedMotion } from '@/scripts/motion';
   const dot = document.querySelector<HTMLElement>('[data-dot]')!;
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
-    let x = 0, y = 0, tx = 0, ty = 0;
+    document.documentElement.classList.add('has-dot');
     addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY; dot.classList.add('on');
-      dot.classList.toggle('big', !!(e.target as Element).closest('a, button, label, summary'));
+      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      dot.classList.add('on');
+      const t = e.target as Element;
+      dot.classList.toggle('big', !!t.closest('a, button, label, summary'));
+      dot.classList.toggle('on-dark', !!t.closest('[data-dark], .morph.is-open, .card'));
     }, { passive: true });
     document.addEventListener('pointerleave', () => dot.classList.remove('on'));
-    const loop = () => { x += (tx - x) * 0.2; y += (ty - y) * 0.2; dot.style.transform = `translate3d(${x}px, ${y}px, 0)`; requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
   }
 </script>
