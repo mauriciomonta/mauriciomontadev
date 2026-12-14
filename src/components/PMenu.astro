@@ -28,7 +28,7 @@ import { nav } from '@/data/site';
     border-radius: 20rem; background: var(--dark); color: #f7f7f7;
     transition: width .65s cubic-bezier(.22,1,.36,1), height .7s cubic-bezier(.22,1,.36,1), border-radius .65s cubic-bezier(.22,1,.36,1);
   }
-  .morph:global(.is-open) { width: min(25rem, calc(100vw - 2 * var(--edge))); height: min(28rem, calc(100dvh - 2rem)); border-radius: 2rem; }
+  .morph:global(.is-open) { width: min(25rem, calc(100vw - 2 * var(--edge))); height: min(20rem, calc(100dvh - 2rem)); border-radius: 2rem; }
   .trigger { position: absolute; top: 0; right: 0; z-index: 2; width: 7rem; height: 3rem; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   .label { position: relative; width: 3.5rem; height: 1.5em; overflow: hidden; text-align: left; }
   .open, .close { position: absolute; left: 0; top: 0; transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .3s; }
