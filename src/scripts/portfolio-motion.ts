@@ -79,20 +79,27 @@ export function initPortfolioMotion() {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Elementos magnéticos: siguen al cursor mientras está encima y vuelven con un rebote elástico.
+  // Imán: todo lo clickeable sigue al cursor mientras está encima y vuelve con un rebote elástico.
+  // Se excluyen los elementos anchos (filas, preguntas) y el botón del menú, que ya se mueve con su píldora.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-magnetic-btn], [data-magnet]').forEach((el) => {
-      const k = Number(el.dataset.strength ?? 0.4);
-      el.style.transition = 'transform .7s cubic-bezier(.18,1.55,.3,1)';
+    const targets = new Set<HTMLElement>();
+    document.querySelectorAll<HTMLElement>('[data-magnet], [data-magnetic-btn], a, button, .pill span').forEach((el) => {
+      if (el.matches('[data-menu-toggle], .skip') || el.closest('[data-no-magnet]')) return;
+      if (el.getBoundingClientRect().width > 420) return;
+      targets.add(el);
+    });
+    targets.forEach((el) => {
+      const k = Number(el.dataset.strength ?? (el.matches('.pill-btn, [data-magnet], .arrow, .btn') ? 0.4 : 0.3));
+      if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+      const rest = ', background-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .3s ease';
+      const settle = 'transform .7s cubic-bezier(.18,1.55,.3,1)' + rest;
+      el.style.transition = settle;
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
-        el.style.transition = 'transform .25s cubic-bezier(.22,1,.36,1)';
+        el.style.transition = 'transform .25s cubic-bezier(.22,1,.36,1)' + rest;
         el.style.transform = `translate3d(${(e.clientX - r.left - r.width / 2) * k}px, ${(e.clientY - r.top - r.height / 2) * k}px, 0)`;
       });
-      el.addEventListener('pointerleave', () => {
-        el.style.transition = 'transform .7s cubic-bezier(.18,1.55,.3,1)';
-        el.style.transform = '';
-      });
+      el.addEventListener('pointerleave', () => { el.style.transition = settle; el.style.transform = ''; });
     });
   }
 }
