@@ -6,7 +6,7 @@
   --ink: #212121;
   --mute: #666;
   --line: #dcdcdc;
-  --bg: #f7f7f7;
+  --bg: #ffffff;
   --dark: #212121;
   --fs: clamp(15px, 1.161vw, 18px);      /* cuerpo fluido, como la referencia */
   --side: max(20px, 11.6vw);           /* margen de las secciones de contenido */
