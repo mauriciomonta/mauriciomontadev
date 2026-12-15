@@ -2,7 +2,7 @@ export const site = {
   name: 'Mauricio Monta',
   role: 'IT y automatización',
   url: 'https://mauriciomonta.dev',
-  email: 'hola@mauriciomonta.dev',
+  email: 'contact@mauriciomonta.dev',
   city: 'Buenos Aires',
   title: 'Automatización de procesos y desarrollo de sistemas a medida | Mauricio Monta',
   description:
