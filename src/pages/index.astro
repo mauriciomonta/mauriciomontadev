@@ -1,23 +1,32 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Nav from '@/components/Nav.astro';
-import Hero from '@/components/Hero.astro';
-import About from '@/components/About.astro';
-import Services from '@/components/Services.astro';
-import Process from '@/components/Process.astro';
+import PMenu from '@/components/PMenu.astro';
+import PHero from '@/components/PHero.astro';
+import PIntro from '@/components/PIntro.astro';
+import PServices from '@/components/PServices.astro';
+import PProcess from '@/components/PProcess.astro';
+import PModes from '@/components/PModes.astro';
 import Faq from '@/components/Faq.astro';
 import Contact from '@/components/Contact.astro';
-import LiquidEdge from '@/components/LiquidEdge.astro';
+import Cursor from '@/components/Cursor.astro';
+import Preloader from '@/components/Preloader.astro';
 ---
 <Base includeFaq>
-  <Nav />
+  <Preloader />
+  <PMenu />
   <main id="main">
-    <Hero />
-    <About />
-    <Services />
-    <Process />
+    <PHero />
+    <PIntro />
+    <PServices />
+    <PProcess />
+    <PModes />
     <Faq />
     <Contact />
   </main>
-  <LiquidEdge />
+  <Cursor />
 </Base>
+
+<script>
+  import { initPortfolioMotion } from '@/scripts/portfolio-motion';
+  initPortfolioMotion();
+</script>

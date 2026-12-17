@@ -1,0 +1,80 @@
+---
+import { nav } from '@/data/site';
+---
+<!-- Nav: nombre a la izquierda y menú "morph": la misma píldora se agranda hasta ser el panel.
+     La píldora es magnética (sigue al cursor cuando está encima) y vuelve con un rebote. -->
+<header class="pnav">
+  <a class="name" href="#top">mauricio monta<span class="dot">.</span></a>
+  <div class="wrap-m" data-magnet data-strength="0.35">
+    <div class="morph" data-menu>
+      <button class="trigger" type="button" aria-expanded="false" aria-controls="pmenu-links" aria-label="Abrir menú" data-menu-toggle>
+        <span class="label"><span class="open">menú</span><span class="close">cerrar</span></span>
+        <span class="plus" aria-hidden="true">+</span>
+      </button>
+      <nav class="links" id="pmenu-links" aria-label="Principal">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="scrim" data-menu-scrim aria-hidden="true"></div>
+</header>
+
+<style>
+  .pnav { position: fixed; inset: 0 0 auto; z-index: 70; display: flex; justify-content: space-between; align-items: flex-start; padding: 28px var(--edge); pointer-events: none; }
+  .name { pointer-events: auto; text-decoration: none; min-height: 42px; display: inline-flex; align-items: center; color: var(--ink); transition: color .3s ease; }
+  .name:global(.light) { color: #fff; }
+  .name:global(.light) .dot { color: #fff; }
+  .dot { color: var(--accent); }
+  .wrap-m { pointer-events: auto; position: relative; z-index: 2; width: 7rem; height: 3rem; }
+  .morph {
+    position: absolute; top: 0; right: 0; width: 7rem; height: 3rem; overflow: hidden;
+    border-radius: 20rem; background: var(--dark); color: #f7f7f7;
+    transition: width .65s cubic-bezier(.22,1,.36,1), height .7s cubic-bezier(.22,1,.36,1), border-radius .65s cubic-bezier(.22,1,.36,1);
+  }
+  .morph:global(.is-open) { width: min(25rem, calc(100vw - 2 * var(--edge))); height: min(20rem, calc(100dvh - 2rem)); border-radius: 2rem; }
+  .trigger { position: absolute; top: 0; right: 0; z-index: 2; width: 7rem; height: 3rem; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .label { position: relative; width: 3.5rem; height: 1.5em; overflow: hidden; text-align: left; }
+  .open, .close { position: absolute; left: 0; top: 0; transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .3s; }
+  .close { opacity: 0; transform: translateY(1.5rem); }
+  .morph:global(.is-open) .open { opacity: 0; transform: translateY(-1.5rem); }
+  .morph:global(.is-open) .close { opacity: 1; transform: none; }
+  .plus { font-size: 1.6rem; line-height: 1; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .morph:global(.is-open) .plus { transform: rotate(45deg); }
+  .links {
+    position: absolute; top: 5.5rem; left: 2.5rem; right: 2.5rem; display: flex; flex-direction: column; gap: 1rem;
+    opacity: 0; visibility: hidden; transform: translateY(.75rem); pointer-events: none;
+    transition: opacity .4s, transform .5s cubic-bezier(.22,1,.36,1), visibility 0s linear .5s;
+  }
+  .morph:global(.is-open) .links { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .4s .2s, transform .5s cubic-bezier(.22,1,.36,1) .2s, visibility 0s; }
+  .links a { color: rgba(247,247,247,.82); font-size: 2.5rem; line-height: 1.1; text-decoration: none; letter-spacing: -.02em; transition: color .2s ease; }
+  .scrim { position: fixed; inset: 0; background: rgba(33,33,33,.35); opacity: 0; pointer-events: none; transition: opacity .45s ease; z-index: 1; }
+  .scrim:global(.on) { opacity: 1; pointer-events: auto; }
+  @media (hover: hover) and (pointer: fine) { .links a:hover { color: #fff; } }
+  @media (prefers-reduced-motion: reduce) { .morph, .open, .close, .plus, .links { transition-duration: .01ms !important; } }
+</style>
+
+<script>
+  const morph = document.querySelector<HTMLElement>('[data-menu]')!;
+  const btn = morph.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const scrim = document.querySelector<HTMLElement>('[data-menu-scrim]')!;
+  const set = (open: boolean) => {
+    morph.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    scrim.classList.toggle('on', open);
+  };
+  btn.addEventListener('click', () => set(!morph.classList.contains('is-open')));
+  scrim.addEventListener('click', () => set(false));
+  morph.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+
+  // El nombre pasa a blanco cuando queda sobre una sección oscura (contacto azul, footer negro).
+  const name = document.querySelector<HTMLElement>('.pnav .name')!;
+  const darks = [...document.querySelectorAll<HTMLElement>('[data-dark]')];
+  const tone = () => {
+    const y = name.getBoundingClientRect().top + 20;
+    name.classList.toggle('light', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  };
+  addEventListener('scroll', tone, { passive: true });
+  tone();
+</script>

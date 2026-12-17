@@ -1,0 +1,33 @@
+---
+import { steps } from '@/data/site';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<section id="proceso" class="process">
+  <div class="wrap">
+    <h2 class="lbl eyebrow" data-reveal>¿Cómo trabajo?</h2>
+    <ol class="panels">
+      {steps.map((s, i) => (
+        <li data-reveal style={`--d:${i * 70}ms`}>
+          <span class="num">{pad(i)}</span>
+          <h3 data-split>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .panels li { padding: 0 clamp(18px, 2vw, 32px) clamp(40px, 5vw, 80px); border-left: 1px solid var(--line); min-height: 18vw; }
+  .panels li:first-child { border-left: 0; padding-left: 0; }
+  .num { color: var(--accent); font-size: .85em; margin-bottom: clamp(24px, 3vw, 44px); }
+  h3 { font-size: clamp(22px, 2vw, 32px); overflow-wrap: anywhere; font-weight: 400; letter-spacing: -.01em; }
+  p { margin: clamp(20px, 3vw, 44px) 0 0; max-width: 26em; }
+  @media (max-width: 900px) {
+    .panels { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .panels li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .panels li { min-height: 0; padding-bottom: 0; }
+  }
+  @media (max-width: 560px) { .panels { grid-template-columns: 1fr; } .panels li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; } }
+</style>

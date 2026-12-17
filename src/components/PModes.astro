@@ -1,0 +1,46 @@
+---
+import { modes } from '@/data/site';
+---
+<!-- Formas de contratar, presentadas como el carrusel de citas de la referencia. -->
+<section class="modes" aria-labelledby="modes-title">
+  <div class="wrap">
+    <h2 id="modes-title" class="lbl eyebrow" data-reveal>Formas de trabajar juntos</h2>
+    <div class="slides" data-slides data-reveal>
+      {modes.map((m, i) => (
+        <figure class:list={['slide', { on: i === 0 }]} data-slide aria-hidden={i === 0 ? 'false' : 'true'}>
+          <blockquote>{m.title}. {m.text}</blockquote>
+          <figcaption><strong>{m.label}</strong></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="arrows">
+      <button type="button" class="arrow" data-magnetic-btn data-prev aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="1.4" /></svg></button>
+      <button type="button" class="arrow dark" data-magnetic-btn data-next aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.4" /></svg></button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .slides { display: grid; }
+  .slide { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateX(24px); transition: opacity .4s ease, transform .6s var(--ease-out); pointer-events: none; }
+  .slide:global(.on) { opacity: 1; transform: none; pointer-events: auto; }
+  blockquote { margin: 0; font-size: clamp(24px, 2.4vw, 35px); line-height: 1.5; letter-spacing: -.01em; max-width: 34em; }
+  figcaption { margin-top: 28px; font-size: .85em; }
+  figcaption strong { font-weight: 500; color: var(--accent); }
+  .arrows { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+  .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .16s var(--ease-out); }
+  .arrow.dark { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .arrow:active { transform: scale(.94); }
+  @media (hover: hover) and (pointer: fine) { .arrow:not(.dark):hover { background: var(--ink); color: #f7f7f7; } }
+</style>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
+  let i = 0;
+  const go = (n: number) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+  };
+  document.querySelector('[data-prev]')!.addEventListener('click', () => go(i - 1));
+  document.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
+</script>

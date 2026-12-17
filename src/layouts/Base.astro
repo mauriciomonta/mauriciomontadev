@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/inter';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/hanken-grotesk/wght-italic.css';
+import interLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import '@/styles/global.css';
 import { site, services, faqs } from '@/data/site';
 
@@ -80,7 +81,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#2C4FB5" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -97,8 +98,10 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
     <script>
       import { initSmoothScroll } from '@/scripts/smooth-scroll';
       import { initReveal } from '@/scripts/reveal';
-      initSmoothScroll();
+      const lenis = initSmoothScroll();
       initReveal();
+      (window as unknown as { __lenis: unknown }).__lenis = lenis;
+      document.dispatchEvent(new CustomEvent('lenis:ready', { detail: lenis }));
     </script>
   </body>
 </html>

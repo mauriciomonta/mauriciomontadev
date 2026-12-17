@@ -28,6 +28,8 @@ export function initContact(form: HTMLFormElement) {
   const kbd = $<HTMLElement>('[data-kbd]');
   const detalle = $<HTMLTextAreaElement>('[name=detalle]');
   const fallbackEmail = form.dataset.email!;
+  // Lista de pasos opcional fuera del formulario: se marca el actual y los completados.
+  const stepper = [...(form.closest('section')?.querySelectorAll<HTMLElement>('[data-stepper-item]') ?? [])];
   let current = 0;
   let sending = false;
 
@@ -73,6 +75,7 @@ export function initContact(form: HTMLFormElement) {
     current = n;
     error.textContent = '';
     dots.forEach((d, k) => d.classList.toggle('on', k <= Math.min(n, QUESTIONS.length - 1)));
+    stepper.forEach((el, k) => { el.classList.toggle('active', k === n); el.classList.toggle('done', k < n); });
     count.textContent = n < SUMMARY ? `${n + 1} de ${QUESTIONS.length}` : n === SUMMARY ? 'Revisá y enviá' : 'Enviado';
     back.hidden = n === 0 || n === SENT;
     actions.hidden = n === SENT;
